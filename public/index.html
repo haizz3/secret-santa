@@ -218,54 +218,21 @@ const DEFAULT_EVENT = {
   note: "Wrap it, label it with the receiver's name, and keep it a secret until the party!"
 };
 
-const DEFAULT_PARTICIPANTS = [
-  {
-    name: "hariwon",
-    wishlist: "ghế pres SC 26-27\nmóc khóa/lanyard\nbánh kẹo\n\nVUI LÀ CHÍNH",
-    passcode: "172347",
-    fb: "https://www.facebook.com/hung.chan.vu.2025"
-  },
-  {
-    name: "Timi",
-    wishlist: "Cổ phiếu nvidia, VF3, Sony FX 30",
-    passcode: "658242",
-    fb: "https://www.facebook.com/share/1CKNRfPHKD/"
-  },
-  {
-    name: "LMK",
-    wishlist: "C106, đồ handmade, xe mô hình",
-    passcode: "657438",
-    fb: "https://www.facebook.com/share/1GGtdMkzQN/?mibextid=wwXIfr"
-  },
-  {
-    name: "hua minh quan",
-    wishlist: "quà gì cũng nhận",
-    passcode: "828289",
-    fb: "https://www.facebook.com/quannguyen33063/"
-  },
-  {
-    name: "ad",
-    wishlist: "- Bút chì kim\n- Thêm 300 ngày ở LHP\n- Ghế Pres SC 2728",
-    passcode: "512435",
-    fb: "facebook.com/andoandf/"
-  },
-  {
-    name: "Có tiền sẽ tham gia.",
-    wishlist: "Suck my sack\nLick my butthole\nLốc xoáy kiểu pháp",
-    passcode: "858942",
-    fb: "https://xhamster.desi/"
-  },
-  {
-    name: "I Love New York City (ILOVENYC)",
-    wishlist: "Gấu bông, cái gì cũng được🕺, vé gặp New York city",
-    passcode: "817236",
-    fb: "Wulin"
-  }
-];
-
 const AUTH_KEY = "secret-santa-auth-session";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderContactLink(raw){
+  const v = String(raw == null ? "" : raw).trim();
+  if (!v) return "";
+  if (/^https?:\/\//i.test(v)) {
+    return `<div style="margin-top:10px;font-size:13.5px"><a href="${esc(v)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none">🔗 Facebook liên hệ</a></div>`;
+  }
+  if (/^(www\.)?(facebook\.com|fb\.com|m\.facebook\.com)\//i.test(v)) {
+    return `<div style="margin-top:10px;font-size:13.5px"><a href="https://${esc(v)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none">🔗 Facebook liên hệ</a></div>`;
+  }
+  return `<div style="margin-top:10px;font-size:13.5px;color:var(--green);font-weight:600">🔗 Liên hệ: ${esc(v)}</div>`;
+}
 
 function openModal(html){ $("modal").innerHTML = '<button class="x" data-close>&times;</button>' + html; $("overlay").classList.add("open"); }
 function closeModal(){ $("overlay").classList.remove("open"); $("modal").innerHTML = ""; }
@@ -321,19 +288,22 @@ function copyText(text, btn){
 })();
 
 async function init(){
-  let isServer = false;
   let serverData = null;
 
   try {
     const res = await fetch('/api/data', { cache: 'no-store' });
     if (res.ok){
       serverData = await res.json();
-      if (serverData && serverData.ok) isServer = true;
     }
   } catch(e){}
 
-  const event = Object.assign({}, DEFAULT_EVENT, (serverData && serverData.event) || {});
-  const names = (serverData && serverData.names) || DEFAULT_PARTICIPANTS.map(p => p.name);
+  if (!serverData || !serverData.ok){
+    $("authContent").innerHTML = `<div class="status warn">Unable to connect to the Secret Santa server. Please refresh or try again.</div>`;
+    return;
+  }
+
+  const event = Object.assign({}, DEFAULT_EVENT, serverData.event || {});
+  const names = (serverData.names || []).slice();
   names.sort((a,b) => a.localeCompare(b));
 
   $("evTitle").textContent = event.title;
@@ -357,6 +327,33 @@ async function init(){
 
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem(AUTH_KEY)); } catch(e){}
+
+  async function refreshSessionFromServer(){
+    if (!session || !session.user || !session.user.name || !session.passcode) return;
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name: session.user.name, passcode: session.passcode })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok){
+        session = {
+          user: data.user,
+          match: data.match,
+          drawn: data.drawn,
+          isOrganizer: data.isOrganizer,
+          passcode: session.passcode
+        };
+        sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
+      } else {
+        session = null;
+        sessionStorage.removeItem(AUTH_KEY);
+      }
+    } catch(e){}
+  }
+
+  await refreshSessionFromServer();
 
   function renderChips(){
     const myName = session && session.user && session.user.name;
@@ -407,7 +404,7 @@ async function init(){
             <div class="wish-box">
               <b>🎁 Their Wishlist:</b>
               <div style="margin-top:6px;white-space:pre-line;color:var(--ink)">${match.wishlist ? esc(match.wishlist) : "<i>Quà gì cũng nhận!</i>"}</div>
-              ${match.fb ? `<div style="margin-top:10px;font-size:13.5px"><a href="${esc(match.fb)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none">🔗 Facebook liên hệ</a></div>` : ""}
+              ${renderContactLink(match.fb)}
             </div>
             <p class="hint" style="margin:12px 0 0">Shhh... Keep it secret until the party! 🤫</p>
           </div>
@@ -437,7 +434,7 @@ async function init(){
         </div>
       `;
 
-      if ($("orgQuickBtn")) $("orgQuickBtn").onclick = () => openOrganizerModal("512435");
+      if ($("orgQuickBtn")) $("orgQuickBtn").onclick = () => openOrganizerModal(session.passcode);
 
       $("logoutBtn").onclick = () => {
         session = null;
@@ -458,32 +455,24 @@ async function init(){
         `);
         $("saveWish").onclick = async () => {
           const w = $("newWish").value.trim();
-          if (isServer){
-            try {
-              const res = await fetch('/api/update-wishlist', {
-                method: 'POST',
-                headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({ name: user.name, passcode: session.passcode, wishlist: w })
-              });
-              const d = await res.json();
-              if (d.ok){
-                user.wishlist = w;
-                session.user.wishlist = w;
-                sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
-                closeModal();
-                renderAuth();
-              } else {
-                $("wishMsg").innerHTML = `<div class="status warn">${esc(d.error || "Failed")}</div>`;
-              }
-            } catch(e){
-              $("wishMsg").innerHTML = `<div class="status warn">Error saving.</div>`;
+          try {
+            const res = await fetch('/api/update-wishlist', {
+              method: 'POST',
+              headers: {'Content-Type':'application/json'},
+              body: JSON.stringify({ name: user.name, passcode: session.passcode, wishlist: w })
+            });
+            const d = await res.json();
+            if (res.ok && d.ok){
+              user.wishlist = d.wishlist;
+              session.user.wishlist = d.wishlist;
+              sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
+              closeModal();
+              renderAuth();
+            } else {
+              $("wishMsg").innerHTML = `<div class="status warn">${esc(d.error || "Failed to save wishlist.")}</div>`;
             }
-          } else {
-            user.wishlist = w;
-            session.user.wishlist = w;
-            sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
-            closeModal();
-            renderAuth();
+          } catch(e){
+            $("wishMsg").innerHTML = `<div class="status warn">Error saving.</div>`;
           }
         };
       };
@@ -505,74 +494,49 @@ async function init(){
       return;
     }
 
-    if (isServer){
-      try {
-        const res = await fetch('/api/login', {
-          method: 'POST',
-          headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ name, passcode })
-        });
-        const data = await res.json();
-        if (!data.ok){
-          errBox.innerHTML = `<div class="status warn">${esc(data.error || "Incorrect passcode.")}</div>`;
-          return;
-        }
-
-        session = {
-          user: data.user,
-          match: data.match,
-          drawn: data.drawn,
-          isOrganizer: data.isOrganizer,
-          passcode: passcode
-        };
-        sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
-        renderAuth();
-        renderChips();
-      } catch(e){
-        errBox.innerHTML = `<div class="status warn">Connection error.</div>`;
-      }
-    } else {
-      // Local fallback
-      const person = DEFAULT_PARTICIPANTS.find(p => p.name === name);
-      if (!person || person.passcode.trim() !== passcode){
-        errBox.innerHTML = `<div class="status warn">Incorrect passcode. Please check the passcode from the form.</div>`;
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name, passcode })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok){
+        errBox.innerHTML = `<div class="status warn">${esc(data.error || "Incorrect passcode.")}</div>`;
         return;
       }
-      const localMatches = {
-        "Timi": "Có tiền sẽ tham gia.",
-        "Có tiền sẽ tham gia.": "hariwon",
-        "hariwon": "I Love New York City (ILOVENYC)",
-        "I Love New York City (ILOVENYC)": "ad",
-        "ad": "hua minh quan",
-        "hua minh quan": "LMK",
-        "LMK": "Timi"
-      };
-      const tName = localMatches[name];
-      const target = DEFAULT_PARTICIPANTS.find(p => p.name === tName) || { name: tName, wishlist: "" };
 
       session = {
-        user: { name: person.name, wishlist: person.wishlist, fb: person.fb },
-        match: { name: target.name, wishlist: target.wishlist, fb: target.fb },
-        drawn: true,
-        isOrganizer: (person.name === "ad" || passcode === "512435"),
+        user: data.user,
+        match: data.match,
+        drawn: data.drawn,
+        isOrganizer: data.isOrganizer,
         passcode: passcode
       };
       sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
       renderAuth();
       renderChips();
+    } catch(e){
+      errBox.innerHTML = `<div class="status warn">Connection error.</div>`;
     }
   }
 
   /* ---------------- ORGANIZER DASHBOARD (Secret / Admin Access) ---------------- */
-  async function openOrganizerModal(pw, msg){
-    let adminData = null;
-    try {
-      const res = await fetch('/api/admin?passcode=' + encodeURIComponent(pw));
-      if (res.ok) {
-        const d = await res.json();
-        if (d.ok) adminData = d.data;
-      }
-    } catch(e){}
+  async function openOrganizerModal(pw, msg, preloadedData){
+    let adminData = preloadedData || null;
+    if (!adminData){
+      try {
+        const res = await fetch('/api/admin', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ passcode: pw })
+        });
+        if (res.ok) {
+          const d = await res.json();
+          if (d.ok) adminData = d.data;
+        }
+      } catch(e){}
+    }
 
     if (!adminData){
       promptOrganizerLogin();
@@ -580,7 +544,7 @@ async function init(){
     }
 
     const matches = adminData.matches || {};
-    const participants = adminData.participants || DEFAULT_PARTICIPANTS;
+    const participants = adminData.participants || [];
     const forced = adminData.forced || [];
     const excl = adminData.excl || [];
     const pNames = participants.map(p => p.name).sort((a,b) => a.localeCompare(b));
@@ -655,7 +619,11 @@ async function init(){
           body: JSON.stringify({ passcode: pw })
         });
         const d = await res.json();
-        if (d.ok){
+        if (res.ok && d.ok){
+          if (session){
+            await refreshSessionFromServer();
+            renderAuth();
+          }
           openOrganizerModal(pw, ["ok", "New matches successfully drawn!"]);
         } else {
           openOrganizerModal(pw, ["warn", d.error || "Draw failed."]);
@@ -670,41 +638,44 @@ async function init(){
       copyText(txt, e.target);
     };
 
+    async function saveRules(newForced, newExcl, okMsg){
+      try {
+        const res = await fetch('/api/admin/rules', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ passcode: pw, forced: newForced, excl: newExcl, loop: true })
+        });
+        const d = await res.json();
+        if (res.ok && d.ok){
+          openOrganizerModal(pw, okMsg ? ["ok", okMsg] : undefined);
+        } else {
+          openOrganizerModal(pw, ["warn", d.error || "Failed to save rules."]);
+        }
+      } catch(e){
+        openOrganizerModal(pw, ["warn", "Connection error while saving rules."]);
+      }
+    }
+
     $("addForced").onclick = async () => {
       const g = $("fGiver").value, r = $("fRecv").value;
       if (!g || !r || g === r) return;
       const newForced = (forced || []).filter(f => f[0] !== g);
       newForced.push([g, r]);
-      await fetch('/api/admin/rules', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ passcode: pw, forced: newForced, excl: excl, loop: true })
-      });
-      openOrganizerModal(pw, ["ok", "Forced pair added."]);
+      await saveRules(newForced, excl, "Forced pair added.");
     };
 
     $("addExcl").onclick = async () => {
       const a = $("xPersonA").value, b = $("xPersonB").value;
       if (!a || !b || a === b) return;
       const newExcl = (excl || []).concat([[a, b], [b, a]]);
-      await fetch('/api/admin/rules', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ passcode: pw, forced: forced, excl: newExcl, loop: true })
-      });
-      openOrganizerModal(pw, ["ok", "Exclusion added."]);
+      await saveRules(forced, newExcl, "Exclusion added.");
     };
 
     document.querySelectorAll("[data-del-f]").forEach(b => {
       b.onclick = async () => {
         const newForced = forced.slice();
         newForced.splice(+b.dataset.delF, 1);
-        await fetch('/api/admin/rules', {
-          method: 'POST',
-          headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ passcode: pw, forced: newForced, excl: excl, loop: true })
-        });
-        openOrganizerModal(pw);
+        await saveRules(newForced, excl);
       };
     });
 
@@ -712,12 +683,7 @@ async function init(){
       b.onclick = async () => {
         const newExcl = excl.slice();
         newExcl.splice(+b.dataset.delX, 1);
-        await fetch('/api/admin/rules', {
-          method: 'POST',
-          headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ passcode: pw, forced: forced, excl: newExcl, loop: true })
-        });
-        openOrganizerModal(pw);
+        await saveRules(forced, newExcl);
       };
     });
   }
@@ -725,7 +691,7 @@ async function init(){
   function promptOrganizerLogin(){
     openModal(`
       <h3>🎩 Organizer Access</h3>
-      <p class="hint">Enter the organizer passcode (<b>512435</b>) to view and manage pairings.</p>
+      <p class="hint">Enter the organizer passcode to view and manage pairings.</p>
       <input id="orgPassInput" type="password" placeholder="Passcode" autocomplete="off">
       <div id="orgPassErr"></div>
       <div class="row" style="margin-top:14px;justify-content:flex-end">
@@ -733,12 +699,26 @@ async function init(){
       </div>
     `);
 
-    const go = () => {
+    const go = async () => {
       const val = $("orgPassInput").value.trim();
-      if (val === "512435"){
-        openOrganizerModal(val);
-      } else {
-        $("orgPassErr").innerHTML = `<div class="status warn">Incorrect organizer passcode.</div>`;
+      if (!val){
+        $("orgPassErr").innerHTML = `<div class="status warn">Please enter the organizer passcode.</div>`;
+        return;
+      }
+      try {
+        const res = await fetch('/api/admin', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ passcode: val })
+        });
+        const d = await res.json();
+        if (res.ok && d.ok){
+          openOrganizerModal(val, null, d.data);
+        } else {
+          $("orgPassErr").innerHTML = `<div class="status warn">${esc(d.error || "Incorrect organizer passcode.")}</div>`;
+        }
+      } catch(e){
+        $("orgPassErr").innerHTML = `<div class="status warn">Connection error.</div>`;
       }
     };
     $("orgSubmitBtn").onclick = go;

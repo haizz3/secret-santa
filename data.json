@@ -64,14 +64,14 @@
   "loop": true,
   "drawn": true,
   "matches": {
-    "I Love New York City (ILOVENYC)": "LMK",
-    "LMK": "Có tiền sẽ tham gia.",
-    "Có tiền sẽ tham gia.": "Timi",
+    "Có tiền sẽ tham gia.": "I Love New York City (ILOVENYC)",
+    "I Love New York City (ILOVENYC)": "Timi",
     "Timi": "ad",
     "ad": "hariwon",
-    "hariwon": "hua minh quan",
-    "hua minh quan": "I Love New York City (ILOVENYC)"
+    "hariwon": "LMK",
+    "LMK": "hua minh quan",
+    "hua minh quan": "Có tiền sẽ tham gia."
   },
-  "drawnAt": 1794964134378,
+  "drawnAt": 1796006683330,
   "fallback": false
 }
