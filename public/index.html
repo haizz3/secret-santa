@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Santa 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#fbf6ee; --card:#ffffff; --ink:#1f2a24; --muted:#5f6c62; --line:#e8dfd1;
@@ -15,7 +13,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;min-height:100vh}
   body{
-    font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
+    font-family:Verdana,Geneva,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
     background-image:
       radial-gradient(circle at 10% 15%,#f6ebd8 0%,transparent 45%),
       radial-gradient(circle at 90% 85%,#eaf3e7 0%,transparent 45%),
@@ -24,7 +22,7 @@
     position:relative;overflow-x:hidden;
   }
   .wrap{width:100%;max-width:1160px;margin:auto;position:relative;z-index:2}
-  h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+  h1,h2,h3{font-family:Verdana,Geneva,Tahoma,sans-serif;margin:0}
   
   header{
     display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;
@@ -72,7 +70,7 @@
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
   .btn{
-    font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
+    font:600 15px Verdana,Geneva,Tahoma,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
     background:var(--green);color:#fff;transition:transform .05s,background .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
   }
   .btn:active{transform:translateY(1px)}
@@ -96,7 +94,7 @@
     margin-top:20px;background:#faf6ee;border:1px dashed var(--gold);border-radius:14px;padding:16px 18px;
   }
   .tip-title{
-    font-family:Fraunces,Georgia,serif;font-size:15px;font-weight:700;color:#835f11;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+    font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:15px;font-weight:700;color:#835f11;margin-bottom:8px;display:flex;align-items:center;gap:6px;
   }
   .tip-list{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.6}
   .tip-list li{margin-bottom:4px}
@@ -108,7 +106,7 @@
     border:1.5px dashed var(--gold);
   }
   .reveal-box .to{
-    font-family:Fraunces,serif;font-size:clamp(32px,5vw,46px);font-weight:800;color:var(--red);line-height:1.15;margin:10px 0 14px;
+    font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:clamp(32px,5vw,46px);font-weight:800;color:var(--red);line-height:1.15;margin:10px 0 14px;
   }
   .wish-box{
     background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin:12px auto;max-width:480px;text-align:left;
@@ -124,7 +122,7 @@
   .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}
 
   /* organizer modal styles */
-  .org h4{font-family:Fraunces,serif;font-size:16px;margin:18px 0 6px}
+  .org h4{font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:16px;margin:18px 0 6px}
   .rule{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#faf7f1;border-radius:10px;margin-bottom:6px;font-size:14px}
   .rule .del{border:0;background:none;color:var(--red);font-size:18px;cursor:pointer}
   .grid3{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center}
@@ -132,6 +130,12 @@
   table{width:100%;border-collapse:collapse;font-size:14px}
   td{padding:8px 6px;border-bottom:1px solid var(--line)}
   td.arrow{color:var(--muted);width:30px;text-align:center}
+  .org-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 6px}
+  .org-section-head h4{margin:0}
+  .pairings-hidden{
+    padding:16px 14px;background:#faf7f1;border:1px dashed var(--line);border-radius:12px;
+    color:var(--muted);font-size:14px;text-align:center;
+  }
 
   .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   .snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
@@ -152,11 +156,11 @@
       </svg>
       <div>
         <h1 id="evTitle">Secret Santa</h1>
-        <div class="sub" id="sub">Gift exchange match portal</div>
+        <div class="sub" id="sub">Cổng tra cứu ghép cặp trao quà</div>
       </div>
     </div>
     <div class="badge-tag">
-      <span>🎄 19 Dec 2026</span> · <span>💸 200k VND</span>
+      <span>🎄 30/12/2026</span> · <span>💸 200k VNĐ</span>
     </div>
   </header>
 
@@ -165,17 +169,17 @@
     <div style="height:100%">
       <section class="card portal-card" id="loginCard">
         <div>
-          <h2>🎁 Find Your Match</h2>
+          <h2>🎁 Tìm Người Nhận Quà</h2>
           <div id="authContent"></div>
         </div>
 
         <div id="portalFooter">
           <div class="rules-tip">
-            <div class="tip-title">✨ How Secret Santa Works</div>
+            <div class="tip-title">✨ Luật chơi Secret Santa</div>
             <ul class="tip-list">
-              <li>🤫 <b>Strictly Confidential:</b> Keep your match secret until the gift opening!</li>
-              <li>🎁 <b>Check Their Wishlist:</b> Give them something from their requested 3 gifts.</li>
-              <li>💸 <b>Budget Limit:</b> Keep gifts around the ~200,000 VND limit.</li>
+              <li>🤫 <b>Tuyệt đối giữ bí mật:</b> Giữ kín người bạn tặng quà cho đến lúc khui quà nhé!</li>
+              <li>🎁 <b>Xem danh sách mong muốn:</b> Chọn một món quà từ 3 gợi ý quà của người ấy.</li>
+              <li>💸 <b>Ngân sách quà tặng:</b> Giá trị món quà trong khoảng ~200.000 VNĐ.</li>
             </ul>
           </div>
         </div>
@@ -185,22 +189,22 @@
     <!-- RIGHT: EVENT DETAILS & PARTICIPANTS -->
     <div style="display:flex;flex-direction:column;gap:18px">
       <section class="card">
-        <h2>🎄 Event Details</h2>
+        <h2>🎄 Thông tin sự kiện</h2>
         <div id="eventGrid" class="event-grid"></div>
       </section>
 
       <section class="card" style="flex:1">
         <div class="row" style="justify-content:space-between">
-          <h2>🧑‍🤝‍🧑 Participants</h2>
-          <span class="pill" id="partCount">7 people</span>
+          <h2>🧑‍🤝‍🧑 Người tham gia</h2>
+          <span class="pill" id="partCount">7 người</span>
         </div>
-        <p class="hint" style="margin:4px 0 10px">Everyone has a secret recipient in the gift loop:</p>
+        <p class="hint" style="margin:4px 0 10px">Mỗi người đều có một người nhận quà bí mật trong vòng trao quà:</p>
         <div class="chips" id="partChips"></div>
       </section>
     </div>
   </div>
 
-  <div class="foot">Secret Santa 2026 · Shhh... keep your match a secret until the party! 🎁</div>
+  <div class="foot">Secret Santa 2026 · Suỵt... nhớ giữ bí mật người nhận quà cho đến buổi tiệc nhé! 🎁</div>
 </div>
 
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
@@ -211,14 +215,24 @@
 
 const DEFAULT_EVENT = {
   title: "Secret Santa 2026",
-  date: "Saturday, 19 December 2026",
-  time: "6:30 PM",
-  place: "Rooftop garden, 123 Lê Lợi, District 1, HCMC",
-  budget: "200,000 VND",
-  note: "Wrap it, label it with the receiver's name, and keep it a secret until the party!"
+  date: "Thứ Tư, ngày 30/12/2026",
+  time: "10H00’ - 13H00’",
+  place: "Viva To Go Coffee, X12E Hương Giang, cư xá Bắc Hải, Phường Hoà Hưng",
+  budget: "200.000 VNĐ",
+  note: "Gói quà, ghi tên người nhận và giữ bí mật cho đến buổi tiệc nhé!"
 };
 
 const AUTH_KEY = "secret-santa-auth-session";
+const HIDE_PAIRINGS_KEY = "secret-santa-hide-pairings";
+let hidePairings = true;
+try {
+  const savedHide = localStorage.getItem(HIDE_PAIRINGS_KEY);
+  if (savedHide !== null) hidePairings = savedHide === "true";
+} catch(e){}
+function setHidePairings(val){
+  hidePairings = !!val;
+  try { localStorage.setItem(HIDE_PAIRINGS_KEY, String(hidePairings)); } catch(e){}
+}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -238,7 +252,7 @@ function openModal(html){ $("modal").innerHTML = '<button class="x" data-close>&
 function closeModal(){ $("overlay").classList.remove("open"); $("modal").innerHTML = ""; }
 $("overlay").addEventListener("click", e => { if (e.target.id === "overlay" || e.target.hasAttribute("data-close")) closeModal(); });
 function copyText(text, btn){
-  const done = () => { if (btn){ const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = o, 1400); } };
+  const done = () => { if (btn){ const o = btn.textContent; btn.textContent = "Đã sao chép ✓"; setTimeout(() => btn.textContent = o, 1400); } };
   try { navigator.clipboard.writeText(text).then(done); } catch(e){}
 }
 
@@ -298,24 +312,24 @@ async function init(){
   } catch(e){}
 
   if (!serverData || !serverData.ok){
-    $("authContent").innerHTML = `<div class="status warn">Unable to connect to the Secret Santa server. Please refresh or try again.</div>`;
+    $("authContent").innerHTML = `<div class="status warn">Không thể kết nối đến máy chủ Secret Santa. Vui lòng tải lại trang hoặc thử lại.</div>`;
     return;
   }
 
   const event = Object.assign({}, DEFAULT_EVENT, serverData.event || {});
   const names = (serverData.names || []).slice();
-  names.sort((a,b) => a.localeCompare(b));
+  names.sort((a,b) => a.localeCompare(b, "vi"));
 
   $("evTitle").textContent = event.title;
-  document.title = event.title + " · Secret Santa";
+  document.title = event.title;
 
   // Render Event Details
   const eventItems = [
-    ["📅 Date", event.date],
-    ["⏰ Time", event.time],
-    ["💸 Budget", event.budget],
-    ["📍 Place", event.place, "wide"],
-    ["📝 Note", event.note, "wide"]
+    ["📅 Ngày", event.date],
+    ["⏰ Thời gian", event.time],
+    ["💸 Ngân sách", event.budget],
+    ["📍 Địa điểm", event.place, "wide"],
+    ["📝 Lưu ý", event.note, "wide"]
   ].filter(x => x[1]);
 
   $("eventGrid").innerHTML = eventItems.map(([k, v, c]) => `
@@ -323,7 +337,7 @@ async function init(){
   `).join("");
 
   // Render Participants
-  $("partCount").textContent = names.length + " people";
+  $("partCount").textContent = names.length + " người";
 
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem(AUTH_KEY)); } catch(e){}
@@ -369,20 +383,20 @@ async function init(){
     if (!session){
       portalFooter.style.display = "block";
       area.innerHTML = `
-        <p class="hint">Select your name from the form and enter your 6-digit passcode.</p>
+        <p class="hint">Chọn tên của bạn trong danh sách và nhập mã xác nhận 6 chữ số.</p>
         
-        <label for="loginName">Your name</label>
+        <label for="loginName">Tên của bạn</label>
         <select id="loginName">
-          <option value="">-- Choose your name --</option>
+          <option value="">-- Chọn tên của bạn --</option>
           ${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
         </select>
 
-        <label for="loginPass">Your passcode</label>
-        <input id="loginPass" type="password" placeholder="e.g. 123456" maxlength="20" autocomplete="off">
+        <label for="loginPass">Mã xác nhận</label>
+        <input id="loginPass" type="password" placeholder="VD: 123456" maxlength="20" autocomplete="off">
 
         <div id="loginErr"></div>
 
-        <button class="btn red big" id="loginBtn">Reveal My Match 🎁</button>
+        <button class="btn red big" id="loginBtn">Xem Người Nhận Quà 🎁</button>
       `;
 
       $("loginBtn").onclick = doLogin;
@@ -395,18 +409,18 @@ async function init(){
 
       let matchHtml = "";
       if (!session.drawn){
-        matchHtml = `<div class="status info">Names haven't been drawn yet. Check back soon!</div>`;
+        matchHtml = `<div class="status info">Chưa bốc thăm ghép cặp. Hãy quay lại sau nhé!</div>`;
       } else if (match){
         matchHtml = `
           <div class="reveal-box">
-            <div class="hint" style="margin:0;font-size:15px;color:#7a5a13">🎅 <b>${esc(user.name)}</b>, you are the Secret Santa for:</div>
+            <div class="hint" style="margin:0;font-size:15px;color:#7a5a13">🎅 <b>${esc(user.name)}</b>, bạn là Secret Santa của:</div>
             <div class="to">${esc(match.name)}</div>
             <div class="wish-box">
-              <b>🎁 Their Wishlist:</b>
+              <b>🎁 Danh sách quà mong muốn:</b>
               <div style="margin-top:6px;white-space:pre-line;color:var(--ink)">${match.wishlist ? esc(match.wishlist) : "<i>Quà gì cũng nhận!</i>"}</div>
               ${renderContactLink(match.fb)}
             </div>
-            <p class="hint" style="margin:12px 0 0">Shhh... Keep it secret until the party! 🤫</p>
+            <p class="hint" style="margin:12px 0 0">Suỵt... Giữ bí mật cho đến buổi tiệc nhé! 🤫</p>
           </div>
         `;
       }
@@ -414,12 +428,12 @@ async function init(){
       area.innerHTML = `
         <div class="row" style="justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)">
           <div>
-            <div style="font-size:17px;font-weight:700;color:var(--green)">👋 Welcome, ${esc(user.name)}!</div>
-            <div class="hint" style="margin:0">Logged in successfully</div>
+            <div style="font-size:17px;font-weight:700;color:var(--green)">👋 Xin chào, ${esc(user.name)}!</div>
+            <div class="hint" style="margin:0">Đăng nhập thành công</div>
           </div>
           <div class="row">
-            ${isOrganizer ? '<button class="btn small" id="orgQuickBtn" style="background:var(--gold);color:#fff">Organizer Panel</button>' : ''}
-            <button class="btn small link" id="logoutBtn" style="color:var(--red)">Log out</button>
+            ${isOrganizer ? '<button class="btn small" id="orgQuickBtn" style="background:var(--gold);color:#fff">Bảng quản trị</button>' : ''}
+            <button class="btn small link" id="logoutBtn" style="color:var(--red)">Đăng xuất</button>
           </div>
         </div>
 
@@ -427,10 +441,10 @@ async function init(){
 
         <div style="margin-top:16px;padding:14px 16px;background:#fbfbfb;border-radius:14px;border:1px solid var(--line)">
           <div class="row" style="justify-content:space-between">
-            <b style="font-size:14px;color:var(--ink)">Your Submitted Wishlist:</b>
-            <button class="btn small ghost" id="editWishBtn">Edit Wishlist</button>
+            <b style="font-size:14px;color:var(--ink)">Danh sách quà bạn đã gửi:</b>
+            <button class="btn small ghost" id="editWishBtn">Chỉnh sửa</button>
           </div>
-          <div style="font-size:14px;margin-top:5px;color:var(--muted);white-space:pre-line">${user.wishlist ? esc(user.wishlist) : "<i>None</i>"}</div>
+          <div style="font-size:14px;margin-top:5px;color:var(--muted);white-space:pre-line">${user.wishlist ? esc(user.wishlist) : "<i>Chưa có</i>"}</div>
         </div>
       `;
 
@@ -445,12 +459,12 @@ async function init(){
 
       $("editWishBtn").onclick = () => {
         openModal(`
-          <h3>Edit your wishlist</h3>
-          <p class="hint">Update the 3 gifts you'd love your Secret Santa to give you:</p>
+          <h3>Chỉnh sửa danh sách quà</h3>
+          <p class="hint">Cập nhật 3 món quà bạn muốn Secret Santa tặng cho mình:</p>
           <textarea id="newWish" style="min-height:120px">${esc(user.wishlist || "")}</textarea>
           <div id="wishMsg"></div>
           <div class="row" style="margin-top:14px;justify-content:flex-end">
-            <button class="btn" id="saveWish">Save changes</button>
+            <button class="btn" id="saveWish">Lưu thay đổi</button>
           </div>
         `);
         $("saveWish").onclick = async () => {
@@ -469,10 +483,10 @@ async function init(){
               closeModal();
               renderAuth();
             } else {
-              $("wishMsg").innerHTML = `<div class="status warn">${esc(d.error || "Failed to save wishlist.")}</div>`;
+              $("wishMsg").innerHTML = `<div class="status warn">${esc(d.error || "Không thể lưu danh sách quà.")}</div>`;
             }
           } catch(e){
-            $("wishMsg").innerHTML = `<div class="status warn">Error saving.</div>`;
+            $("wishMsg").innerHTML = `<div class="status warn">Lỗi khi lưu.</div>`;
           }
         };
       };
@@ -486,11 +500,11 @@ async function init(){
     errBox.innerHTML = "";
 
     if (!name){
-      errBox.innerHTML = `<div class="status warn">Please choose your name.</div>`;
+      errBox.innerHTML = `<div class="status warn">Vui lòng chọn tên của bạn.</div>`;
       return;
     }
     if (!passcode){
-      errBox.innerHTML = `<div class="status warn">Please enter your passcode.</div>`;
+      errBox.innerHTML = `<div class="status warn">Vui lòng nhập mã xác nhận.</div>`;
       return;
     }
 
@@ -502,7 +516,7 @@ async function init(){
       });
       const data = await res.json();
       if (!res.ok || !data.ok){
-        errBox.innerHTML = `<div class="status warn">${esc(data.error || "Incorrect passcode.")}</div>`;
+        errBox.innerHTML = `<div class="status warn">${esc(data.error || "Mã xác nhận không đúng.")}</div>`;
         return;
       }
 
@@ -517,7 +531,7 @@ async function init(){
       renderAuth();
       renderChips();
     } catch(e){
-      errBox.innerHTML = `<div class="status warn">Connection error.</div>`;
+      errBox.innerHTML = `<div class="status warn">Lỗi kết nối.</div>`;
     }
   }
 
@@ -547,26 +561,83 @@ async function init(){
     const participants = adminData.participants || [];
     const forced = adminData.forced || [];
     const excl = adminData.excl || [];
-    const pNames = participants.map(p => p.name).sort((a,b) => a.localeCompare(b));
+    const pNames = participants.map(p => p.name).sort((a,b) => a.localeCompare(b, "vi"));
     const opts = ph => `<option value="">${ph}</option>` + pNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
 
     openModal(`
       <div class="org">
-        <h3>🎩 Organizer Dashboard</h3>
-        <p class="hint">Secret Santa pairings, redraw tool, and participant management.</p>
+        <h3>🎩 Bảng quản trị</h3>
+        <p class="hint">Quản lý ghép cặp Secret Santa, bốc thăm lại và danh sách người tham gia.</p>
         ${msg ? `<div class="status ${msg[0]}">${esc(msg[1])}</div>` : ""}
 
         <div class="row" style="margin:14px 0 18px">
-          <button class="btn red" id="dashDrawBtn">🎲 Redraw Names</button>
-          <button class="btn ghost small" id="dashCopyBtn">Copy All Pairings</button>
+          <button class="btn red" id="dashDrawBtn">🎲 Bốc thăm lại</button>
+          <button class="btn ghost small" id="dashCopyBtn">Sao chép danh sách ghép cặp</button>
         </div>
 
-        <h4>All Pairings (${Object.keys(matches).length})</h4>
-        ${Object.keys(matches).length ? `
+        <div class="org-section-head">
+          <h4>Tất cả các cặp (${Object.keys(matches).length})</h4>
+          <button type="button" class="btn ghost small" id="togglePairingsBtn" aria-controls="pairingsContainer" aria-expanded="${!hidePairings}"></button>
+        </div>
+        <div id="pairingsContainer"></div>
+
+        <h4>Người tham gia & Mã xác nhận</h4>
+        <div style="max-height:160px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#faf8f5">
+          ${participants.map(p => `
+            <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid #efe8dd">
+              <span><b>${esc(p.name)}</b></span>
+              <span class="mono">Mã: <b>${esc(p.passcode)}</b></span>
+            </div>
+          `).join("")}
+        </div>
+
+        <h4>Cặp bắt buộc</h4>
+        ${forced.map((f, i) => `<div class="rule"><span>${esc(f[0])} → <b>${esc(f[1])}</b></span><button class="del" data-del-f="${i}">×</button></div>`).join("") || '<p class="hint">Chưa có.</p>'}
+        <div class="grid3" style="margin-top:8px">
+          <select id="fGiver">${opts("Người tặng…")}</select>
+          <span>tặng cho</span>
+          <select id="fRecv">${opts("Người nhận…")}</select>
+          <button class="btn small" id="addForced">Thêm</button>
+        </div>
+
+        <h4>Cặp loại trừ</h4>
+        ${excl.map((x, i) => `<div class="rule"><span>${esc(x[0])} ✕ ${esc(x[1])}</span><button class="del" data-del-x="${i}">×</button></div>`).join("") || '<p class="hint">Chưa có.</p>'}
+        <div class="grid3" style="margin-top:8px">
+          <select id="xPersonA">${opts("Người A…")}</select>
+          <span>không bốc trúng</span>
+          <select id="xPersonB">${opts("Người B…")}</select>
+          <button class="btn small" id="addExcl">Thêm</button>
+        </div>
+
+        <div class="row" style="justify-content:flex-end;margin-top:20px">
+          <button class="btn" data-close>Xong</button>
+        </div>
+      </div>
+    `);
+
+    const matchEntries = Object.entries(matches);
+    function renderPairings(){
+      const btn = $("togglePairingsBtn");
+      const box = $("pairingsContainer");
+      if (!btn || !box) return;
+      btn.textContent = hidePairings ? "👁 Hiện kết quả" : "🙈 Ẩn kết quả";
+      btn.setAttribute("aria-expanded", String(!hidePairings));
+
+      if (!matchEntries.length){
+        box.innerHTML = hidePairings
+          ? `<p class="hint">Chưa bốc thăm. Kết quả ghép cặp sẽ vẫn được ẩn sau khi bốc thăm.</p>`
+          : `<p class="hint">Chưa bốc thăm.</p>`;
+        return;
+      }
+
+      if (hidePairings){
+        box.innerHTML = `<div class="pairings-hidden">🙈 Kết quả ghép cặp đang được ẩn để tránh lộ thông tin.</div>`;
+      } else {
+        box.innerHTML = `
           <table>
-            <thead><tr><th style="text-align:left;padding-bottom:6px">Giver</th><th></th><th style="text-align:left;padding-bottom:6px">Receiver</th></tr></thead>
+            <thead><tr><th style="text-align:left;padding-bottom:6px">Người tặng</th><th></th><th style="text-align:left;padding-bottom:6px">Người nhận</th></tr></thead>
             <tbody>
-              ${Object.entries(matches).map(([g, r]) => `
+              ${matchEntries.map(([g, r]) => `
                 <tr>
                   <td><b>${esc(g)}</b></td>
                   <td class="arrow">→</td>
@@ -575,41 +646,14 @@ async function init(){
               `).join("")}
             </tbody>
           </table>
-        ` : `<p class="hint">No draw yet.</p>`}
-
-        <h4>Participants & Form Passcodes</h4>
-        <div style="max-height:160px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#faf8f5">
-          ${participants.map(p => `
-            <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid #efe8dd">
-              <span><b>${esc(p.name)}</b></span>
-              <span class="mono">Passcode: <b>${esc(p.passcode)}</b></span>
-            </div>
-          `).join("")}
-        </div>
-
-        <h4>Forced Pairs</h4>
-        ${forced.map((f, i) => `<div class="rule"><span>${esc(f[0])} → <b>${esc(f[1])}</b></span><button class="del" data-del-f="${i}">×</button></div>`).join("") || '<p class="hint">None.</p>'}
-        <div class="grid3" style="margin-top:8px">
-          <select id="fGiver">${opts("Giver…")}</select>
-          <span>gives to</span>
-          <select id="fRecv">${opts("Receiver…")}</select>
-          <button class="btn small" id="addForced">Add</button>
-        </div>
-
-        <h4>Exclusions</h4>
-        ${excl.map((x, i) => `<div class="rule"><span>${esc(x[0])} ✕ ${esc(x[1])}</span><button class="del" data-del-x="${i}">×</button></div>`).join("") || '<p class="hint">None.</p>'}
-        <div class="grid3" style="margin-top:8px">
-          <select id="xPersonA">${opts("Person A…")}</select>
-          <span>cannot draw</span>
-          <select id="xPersonB">${opts("Person B…")}</select>
-          <button class="btn small" id="addExcl">Add</button>
-        </div>
-
-        <div class="row" style="justify-content:flex-end;margin-top:20px">
-          <button class="btn" data-close>Done</button>
-        </div>
-      </div>
-    `);
+        `;
+      }
+    }
+    renderPairings();
+    $("togglePairingsBtn").onclick = () => {
+      setHidePairings(!hidePairings);
+      renderPairings();
+    };
 
     $("dashDrawBtn").onclick = async () => {
       try {
@@ -624,12 +668,12 @@ async function init(){
             await refreshSessionFromServer();
             renderAuth();
           }
-          openOrganizerModal(pw, ["ok", "New matches successfully drawn!"]);
+          openOrganizerModal(pw, ["ok", "Đã bốc thăm ghép cặp mới thành công!"]);
         } else {
-          openOrganizerModal(pw, ["warn", d.error || "Draw failed."]);
+          openOrganizerModal(pw, ["warn", d.error || "Bốc thăm thất bại."]);
         }
       } catch(e){
-        openOrganizerModal(pw, ["warn", "Connection error."]);
+        openOrganizerModal(pw, ["warn", "Lỗi kết nối."]);
       }
     };
 
@@ -649,10 +693,10 @@ async function init(){
         if (res.ok && d.ok){
           openOrganizerModal(pw, okMsg ? ["ok", okMsg] : undefined);
         } else {
-          openOrganizerModal(pw, ["warn", d.error || "Failed to save rules."]);
+          openOrganizerModal(pw, ["warn", d.error || "Không thể lưu quy tắc."]);
         }
       } catch(e){
-        openOrganizerModal(pw, ["warn", "Connection error while saving rules."]);
+        openOrganizerModal(pw, ["warn", "Lỗi kết nối khi lưu quy tắc."]);
       }
     }
 
@@ -661,14 +705,14 @@ async function init(){
       if (!g || !r || g === r) return;
       const newForced = (forced || []).filter(f => f[0] !== g);
       newForced.push([g, r]);
-      await saveRules(newForced, excl, "Forced pair added.");
+      await saveRules(newForced, excl, "Đã thêm cặp bắt buộc.");
     };
 
     $("addExcl").onclick = async () => {
       const a = $("xPersonA").value, b = $("xPersonB").value;
       if (!a || !b || a === b) return;
       const newExcl = (excl || []).concat([[a, b], [b, a]]);
-      await saveRules(forced, newExcl, "Exclusion added.");
+      await saveRules(forced, newExcl, "Đã thêm cặp loại trừ.");
     };
 
     document.querySelectorAll("[data-del-f]").forEach(b => {
@@ -690,19 +734,19 @@ async function init(){
 
   function promptOrganizerLogin(){
     openModal(`
-      <h3>🎩 Organizer Access</h3>
-      <p class="hint">Enter the organizer passcode to view and manage pairings.</p>
-      <input id="orgPassInput" type="password" placeholder="Passcode" autocomplete="off">
+      <h3>🎩 Đăng nhập Ban tổ chức</h3>
+      <p class="hint">Nhập mã xác nhận của ban tổ chức để xem và quản lý ghép cặp.</p>
+      <input id="orgPassInput" type="password" placeholder="Mã xác nhận" autocomplete="off">
       <div id="orgPassErr"></div>
       <div class="row" style="margin-top:14px;justify-content:flex-end">
-        <button class="btn red" id="orgSubmitBtn">Open Dashboard</button>
+        <button class="btn red" id="orgSubmitBtn">Mở bảng quản trị</button>
       </div>
     `);
 
     const go = async () => {
       const val = $("orgPassInput").value.trim();
       if (!val){
-        $("orgPassErr").innerHTML = `<div class="status warn">Please enter the organizer passcode.</div>`;
+        $("orgPassErr").innerHTML = `<div class="status warn">Vui lòng nhập mã xác nhận của ban tổ chức.</div>`;
         return;
       }
       try {
@@ -715,10 +759,10 @@ async function init(){
         if (res.ok && d.ok){
           openOrganizerModal(val, null, d.data);
         } else {
-          $("orgPassErr").innerHTML = `<div class="status warn">${esc(d.error || "Incorrect organizer passcode.")}</div>`;
+          $("orgPassErr").innerHTML = `<div class="status warn">${esc(d.error || "Mã xác nhận ban tổ chức không đúng.")}</div>`;
         }
       } catch(e){
-        $("orgPassErr").innerHTML = `<div class="status warn">Connection error.</div>`;
+        $("orgPassErr").innerHTML = `<div class="status warn">Lỗi kết nối.</div>`;
       }
     };
     $("orgSubmitBtn").onclick = go;
