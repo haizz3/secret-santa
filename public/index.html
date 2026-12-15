@@ -703,7 +703,7 @@ async function init(){
     $("addForced").onclick = async () => {
       const g = $("fGiver").value, r = $("fRecv").value;
       if (!g || !r || g === r) return;
-      const newForced = (forced || []).filter(f => f[0] !== g);
+      const newForced = (forced || []).filter(f => f[0] !== g && f[1] !== r);
       newForced.push([g, r]);
       await saveRules(newForced, excl, "Đã thêm cặp bắt buộc.");
     };
