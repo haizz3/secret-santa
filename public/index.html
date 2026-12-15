@@ -196,7 +196,7 @@
       <section class="card" style="flex:1">
         <div class="row" style="justify-content:space-between">
           <h2>🧑‍🤝‍🧑 Người tham gia</h2>
-          <span class="pill" id="partCount">7 người</span>
+          <span class="pill" id="partCount">21 người</span>
         </div>
         <p class="hint" style="margin:4px 0 10px">Mỗi người đều có một người nhận quà bí mật trong vòng trao quà:</p>
         <div class="chips" id="partChips"></div>
@@ -383,7 +383,7 @@ async function init(){
     if (!session){
       portalFooter.style.display = "block";
       area.innerHTML = `
-        <p class="hint">Chọn tên của bạn trong danh sách và nhập mã xác nhận 6 chữ số.</p>
+        <p class="hint">Chọn tên của bạn trong danh sách và nhập mã xác nhận 4 chữ số.</p>
         
         <label for="loginName">Tên của bạn</label>
         <select id="loginName">
@@ -392,7 +392,7 @@ async function init(){
         </select>
 
         <label for="loginPass">Mã xác nhận</label>
-        <input id="loginPass" type="password" placeholder="VD: 123456" maxlength="20" autocomplete="off">
+        <input id="loginPass" type="password" placeholder="VD: 1234" maxlength="20" autocomplete="off">
 
         <div id="loginErr"></div>
 
