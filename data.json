@@ -1,6 +1,6 @@
 {
   "event": {
-    "title": "Secret Santa 2026",
+    "title": "Secret Santa 2026: Once bitten, twice shy ~",
     "date": "Thứ Tư, ngày 30/12/2026",
     "time": "10H00’ - 13H00’",
     "place": "Viva To Go Coffee, X12E Hương Giang, cư xá Bắc Hải, Phường Hoà Hưng",
@@ -44,7 +44,7 @@
       "questions": "khi nào LHP Fes trở lại"
     },
     {
-      "name": "t ko bel (fatbel)",
+      "name": "t ko bel",
       "wishlist": "tấm lòng iu thương\nlót ly dthw sasuke, con gau, con cho, vv\nhộp bút mới pls",
       "passcode": "1234",
       "fb": "https://www.facebook.com/angtruongphat.478133",
@@ -65,7 +65,7 @@
       "questions": "hi"
     },
     {
-      "name": "Trần Lê Phương Uyên",
+      "name": "pu",
       "wishlist": "khong biet nua",
       "passcode": "0402",
       "fb": "https://www.facebook.com/empusiuquay/",
@@ -154,6 +154,13 @@
       "passcode": "2307",
       "fb": "https://www.facebook.com/ngoc.han.472931",
       "questions": "hem"
+    },
+    {
+      "name": "Boboi",
+      "wishlist": "Hot Wheels, Voucher merch SC, vớ",
+      "passcode": "9999",
+      "fb": "https://www.facebook.com/nhat.phamcao.1/",
+      "questions": "ko ạ"
     }
   ],
   "organizerPasscode": "1638",
@@ -162,28 +169,29 @@
   "loop": true,
   "drawn": true,
   "matches": {
-    "mimi": "wulin",
-    "wulin": "nlu",
-    "nlu": "elan",
-    "elan": "cánh cụt",
-    "cánh cụt": "t ko bel (fatbel)",
-    "t ko bel (fatbel)": "Trần Lê Phương Uyên",
-    "Trần Lê Phương Uyên": "hariwon",
-    "hariwon": "baolong",
-    "baolong": "Quanh",
-    "Quanh": "huaminhquan",
-    "huaminhquan": "qmai/qimi/winmei",
-    "qmai/qimi/winmei": "N.hân",
-    "N.hân": "chloeminhminh",
-    "chloeminhminh": "chaupaoo",
-    "chaupaoo": "Lama",
-    "Lama": "htv3",
-    "htv3": "pthinh huhu",
-    "pthinh huhu": "Từ Phúc",
-    "Từ Phúc": "Litimi",
-    "Litimi": "ad",
-    "ad": "mimi"
+    "chloeminhminh": "qmai/qimi/winmei",
+    "qmai/qimi/winmei": "elan",
+    "elan": "Từ Phúc",
+    "Từ Phúc": "baolong",
+    "baolong": "pthinh huhu",
+    "pthinh huhu": "mimi",
+    "mimi": "huaminhquan",
+    "huaminhquan": "pu",
+    "pu": "cánh cụt",
+    "cánh cụt": "nlu",
+    "nlu": "htv3",
+    "htv3": "Boboi",
+    "Boboi": "N.hân",
+    "N.hân": "wulin",
+    "wulin": "hariwon",
+    "hariwon": "Litimi",
+    "Litimi": "chaupaoo",
+    "chaupaoo": "Quanh",
+    "Quanh": "Lama",
+    "Lama": "t ko bel",
+    "t ko bel": "ad",
+    "ad": "chloeminhminh"
   },
-  "drawnAt": 1797301283431,
+  "drawnAt": 1797473671900,
   "fallback": false
 }

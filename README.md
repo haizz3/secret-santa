@@ -1,4 +1,4 @@
-# 🎅 Secret Santa 2026
+# 🎅 Secret Santa 2026: Once bitten, twice shy ~
 
 A Secret Santa match portal with passcode login, editable wishlists, and an organizer dashboard for rules and live redraws.
 
