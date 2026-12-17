@@ -30,7 +30,7 @@
   .brand{display:flex;align-items:center;gap:14px}
   .orn{width:56px;height:56px;flex:none}
   header h1{font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--green);line-height:1.1}
-  header .sub{color:var(--muted);font-size:14px}
+  header h1 .title-accent{color:var(--red)}
   .badge-tag{
     display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
     border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--green);
@@ -57,11 +57,17 @@
     display:flex;flex-direction:column;justify-content:space-between;height:100%;
   }
 
-  .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  .ev{background:var(--gold-l);border-radius:14px;padding:12px 14px}
+  .event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .ev{background:var(--gold-l);border-radius:14px;padding:12px 12px}
   .ev .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#8a6a1c;font-weight:700}
-  .ev .v{font-weight:600;font-size:14.5px;margin-top:3px}
+  .ev .v{font-weight:600;font-size:14px;margin-top:3px;word-break:break-word}
   .ev.wide{grid-column:1/-1}
+  @media (max-width:480px){
+    .event-grid{gap:6px}
+    .ev{padding:10px 8px}
+    .ev .k{font-size:10px;letter-spacing:.03em}
+    .ev .v{font-size:12.5px}
+  }
 
   textarea,input,select{font:inherit;color:inherit;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf9}
   textarea{min-height:90px;resize:vertical}
@@ -155,8 +161,7 @@
         <circle cx="24" cy="28" r="5" fill="#fff" opacity=".25"/>
       </svg>
       <div>
-        <h1 id="evTitle">Secret Santa 2026: Once bitten, twice shy ~</h1>
-        <div class="sub" id="sub">Cổng tra cứu ghép cặp trao quà</div>
+        <h1 id="evTitle">Secret Santa 2026: <span class="title-accent">Once bitten, twice shy ~</span></h1>
       </div>
     </div>
     <div class="badge-tag">
@@ -235,6 +240,16 @@ function setHidePairings(val){
 }
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderEventTitle(title){
+  const s = String(title == null ? "" : title);
+  const colonIdx = s.indexOf(":");
+  if (colonIdx !== -1 && colonIdx < s.length - 1){
+    const prefix = s.slice(0, colonIdx + 1);
+    const rest = s.slice(colonIdx + 1).trim();
+    if (rest) return `${esc(prefix)} <span class="title-accent">${esc(rest)}</span>`;
+  }
+  return esc(s);
+}
 
 function renderContactLink(raw){
   const v = String(raw == null ? "" : raw).trim();
@@ -320,7 +335,7 @@ async function init(){
   const names = (serverData.names || []).slice();
   names.sort((a,b) => a.localeCompare(b, "vi"));
 
-  $("evTitle").textContent = event.title;
+  $("evTitle").innerHTML = renderEventTitle(event.title);
   document.title = event.title;
 
   // Render Event Details
