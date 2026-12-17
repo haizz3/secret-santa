@@ -4,1087 +4,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Santa 2026: Once bitten, twice shy ~</title>
-<meta name="description" content="Tra cứu kết quả ghép cặp và danh sách gợi ý quà cho Secret Santa 2026: Once bitten, twice shy ~ tại Viva To Go Coffee, ngày 30/12/2026.">
-<meta property="og:title" content="Secret Santa 2026: Once bitten, twice shy ~">
-<meta property="og:description" content="Tra cứu kết quả ghép cặp và danh sách gợi ý quà cho Secret Santa 2026: Once bitten, twice shy ~ tại Viva To Go Coffee, ngày 30/12/2026.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="vi_VN">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%239B2226'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23FAF7F2'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&subset=vietnamese&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F4EFE6;
-    --surface:#FAF7F2;
-    --surface-alt:#ECE5D8;
-    --ink:#18201B;
-    --ink-muted:#525C54;
-    --rule:#D3C9B8;
-    --rule-strong:#18201B;
-    --pine:#1B4332;
-    --pine-hover:#123023;
-    --crimson:#9B2226;
-    --crimson-hover:#7A191C;
-    --tint-pine:#E5EFE9;
-    --tint-crimson:#F7E6E6;
-    --tint-ochre:#F3E9D2;
-
-    --font-display:'Newsreader',Georgia,'Times New Roman',serif;
-    --font-sans:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
-    --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
-
-    --sp-1:8px;
-    --sp-2:16px;
-    --sp-3:24px;
-    --sp-4:32px;
-    --sp-5:40px;
-    --sp-6:48px;
-    --sp-8:64px;
-
-    --radius:4px;
+    --bg:#fbf6ee; --card:#ffffff; --ink:#1f2a24; --muted:#5f6c62; --line:#e8dfd1;
+    --red:#b3261e; --red-d:#8f1d17; --green:#1e5b3a; --green-l:#e7f1ea; --gold:#c99a2e; --gold-l:#fbf1d9;
+    --radius:18px;
   }
-
   *{box-sizing:border-box}
-
-  html,body{
-    margin:0;
-    padding:0;
-    min-height:100%;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--font-sans);
-    font-size:15px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
+  html,body{margin:0;padding:0;min-height:100vh}
+  body{
+    font-family:Verdana,Geneva,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
+    background-image:
+      radial-gradient(circle at 10% 15%,#f6ebd8 0%,transparent 45%),
+      radial-gradient(circle at 90% 85%,#eaf3e7 0%,transparent 45%),
+      radial-gradient(circle at 50% 50%,#fefcf9 0%,#f8f1e4 100%);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px 20px;
+    position:relative;overflow-x:hidden;
+  }
+  .wrap{width:100%;max-width:1160px;margin:auto;position:relative;z-index:2}
+  h1,h2,h3{font-family:Verdana,Geneva,Tahoma,sans-serif;margin:0}
+  
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .orn{width:56px;height:56px;flex:none}
+  header h1{font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--green);line-height:1.1}
+  header .sub{color:var(--muted);font-size:14px}
+  .badge-tag{
+    display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--green);
+    box-shadow:0 2px 6px rgba(0,0,0,.03);
   }
 
-  :focus-visible{
-    outline:2px solid var(--pine);
-    outline-offset:2px;
+  .main-grid{
+    display:grid;grid-template-columns:1.06fr 0.94fr;gap:22px;align-items:stretch;
+  }
+  @media (max-width:880px){
+    .main-grid{grid-template-columns:1fr;gap:18px}
+    body{justify-content:flex-start;padding:16px 14px 32px}
   }
 
-  h1,h2,h3,h4{
-    margin:0;
-    font-family:var(--font-display);
-    font-weight:600;
-    color:var(--ink);
-    letter-spacing:-0.015em;
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+    box-shadow:0 1px 0 rgba(0,0,0,.02),0 12px 32px -18px rgba(60,40,10,.22);
+  }
+  .card h2{font-size:20px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .hint{color:var(--muted);font-size:14px;margin:4px 0 14px}
+
+  .portal-card{
+    border:2px solid #bcd8c6;background:linear-gradient(180deg,#fdfffd 0%,#ffffff 100%);
+    display:flex;flex-direction:column;justify-content:space-between;height:100%;
   }
 
-  p{margin:0}
+  .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .ev{background:var(--gold-l);border-radius:14px;padding:12px 14px}
+  .ev .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#8a6a1c;font-weight:700}
+  .ev .v{font-weight:600;font-size:14.5px;margin-top:3px}
+  .ev.wide{grid-column:1/-1}
 
-  .page{
-    width:100%;
-    max-width:1120px;
-    margin:0 auto;
-    padding:var(--sp-4) var(--sp-3) var(--sp-6);
-  }
-
-  /* Masthead */
-  .masthead{
-    display:grid;
-    grid-template-columns:1.6fr 0.8fr;
-    gap:var(--sp-4);
-    align-items:end;
-    padding:var(--sp-3) 0;
-    border-top:2px solid var(--rule-strong);
-    border-bottom:1px solid var(--rule-strong);
-    margin-bottom:var(--sp-6);
-  }
-
-  .kicker{
-    font-family:var(--font-mono);
-    font-size:11px;
-    font-weight:500;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--ink-muted);
-    margin-bottom:var(--sp-1);
-  }
-
-  .masthead h1{
-    font-size:clamp(1.75rem,3.6vw,2.75rem);
-    line-height:1.15;
-    text-wrap:balance;
-    overflow-wrap:anywhere;
-  }
-
-  .masthead-sub{
-    margin-top:var(--sp-2);
-    color:var(--ink-muted);
-    font-size:15px;
-    max-width:58ch;
-  }
-
-  .masthead-specs{
-    margin:0;
-    padding:0 0 0 var(--sp-3);
-    border-left:1px solid var(--rule);
-    display:grid;
-    gap:var(--sp-1);
-  }
-
-  .spec-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:var(--sp-2);
-    padding-bottom:var(--sp-1);
-    border-bottom:1px solid var(--rule);
-  }
-  .spec-row:last-child{
-    padding-bottom:0;
-    border-bottom:0;
-  }
-
-  .spec-row dt{
-    font-family:var(--font-mono);
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--ink-muted);
-  }
-
-  .spec-row dd{
-    margin:0;
-    font-family:var(--font-mono);
-    font-size:13px;
-    font-weight:500;
-    color:var(--ink);
-    text-align:right;
-    font-variant-numeric:tabular-nums;
-  }
-
-  /* Asymmetric workspace */
-  .workspace{
-    display:grid;
-    grid-template-columns:1.25fr 0.75fr;
-    gap:var(--sp-6);
-    align-items:start;
-  }
-
-  /* Left: Portal slip */
-  .portal{
-    background:var(--surface);
-    border:1px solid var(--rule);
-    border-top:3px solid var(--pine);
-    border-radius:var(--radius);
-    padding:var(--sp-4);
-  }
-
-  .portal-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:var(--sp-2);
-    padding-bottom:var(--sp-2);
-    border-bottom:1px solid var(--rule);
-    margin-bottom:var(--sp-3);
-  }
-
-  .portal-head h2{
-    font-size:1.5rem;
-    line-height:1.2;
-  }
-
-  .mono-tag{
-    font-family:var(--font-mono);
-    font-size:11px;
-    font-weight:500;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    padding:4px 8px;
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    color:var(--ink-muted);
-    background:var(--bg);
-    white-space:nowrap;
-  }
-
-  .mono-tag.is-drawn{
-    border-color:var(--pine);
-    color:var(--pine);
-    background:var(--tint-pine);
-  }
-
-  .mono-tag.is-error{
-    border-color:var(--crimson);
-    color:var(--crimson);
-    background:var(--tint-crimson);
-  }
-
-  .hint{
-    color:var(--ink-muted);
-    font-size:14px;
-    max-width:60ch;
-  }
-
-  /* Forms & controls */
-  .field-group{
-    margin-top:var(--sp-2);
-  }
-
-  label{
-    display:block;
-    font-size:13px;
-    font-weight:600;
-    color:var(--ink);
-    margin-bottom:var(--sp-1);
-  }
-
-  input,select,textarea{
-    width:100%;
-    font:inherit;
-    font-size:15px;
-    color:var(--ink);
-    background:#FFFFFF;
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    padding:10px 12px;
-    transition:border-color 0.15s ease;
-  }
-
-  input:focus,select:focus,textarea:focus{
-    border-color:var(--pine);
-  }
-
-  textarea{
-    min-height:112px;
-    resize:vertical;
-    line-height:1.5;
-  }
-
-  .row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:var(--sp-1);
-    align-items:center;
-  }
+  textarea,input,select{font:inherit;color:inherit;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf9}
+  textarea{min-height:90px;resize:vertical}
+  textarea:focus,input:focus,select:focus{outline:2px solid #bcd8c6;border-color:var(--green)}
+  label{font-size:13.5px;font-weight:600;display:block;margin:12px 0 5px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
   .btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:var(--sp-1);
-    font-family:var(--font-sans);
-    font-size:14px;
-    font-weight:600;
-    line-height:1.2;
-    padding:11px 18px;
-    border-radius:var(--radius);
-    border:1px solid var(--pine);
-    background:var(--pine);
-    color:var(--surface);
-    cursor:pointer;
-    transition:background-color 0.15s ease,border-color 0.15s ease,color 0.15s ease;
+    font:600 15px Verdana,Geneva,Tahoma,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
+    background:var(--green);color:#fff;transition:transform .05s,background .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
   }
+  .btn:active{transform:translateY(1px)}
+  .btn.red{background:var(--red)} .btn.red:hover{background:var(--red-d)}
+  .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+  .btn.small{padding:6px 14px;font-size:13px}
+  .btn.link{background:none;color:var(--muted);padding:4px 8px;text-decoration:underline}
+  .btn.big{font-size:16px;padding:14px 24px;width:100%;margin-top:8px}
 
-  .btn:hover:not(:disabled){
-    background:var(--pine-hover);
-    border-color:var(--pine-hover);
+  .status{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14px}
+  .status.ok{background:var(--green-l);color:var(--green)}
+  .status.warn{background:#fdecea;color:var(--red-d)}
+  .status.info{background:var(--gold-l);color:#6d5313}
+
+  .pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--gold-l);color:#8a6a1c}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{background:#f4ede3;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+  .chip.me{background:var(--green-l);color:var(--green);border:1px solid #bcd8c6}
+
+  .rules-tip{
+    margin-top:20px;background:#faf6ee;border:1px dashed var(--gold);border-radius:14px;padding:16px 18px;
   }
-
-  .btn:disabled{
-    opacity:0.55;
-    cursor:not-allowed;
+  .tip-title{
+    font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:15px;font-weight:700;color:#835f11;margin-bottom:8px;display:flex;align-items:center;gap:6px;
   }
+  .tip-list{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .tip-list li{margin-bottom:4px}
+  .tip-list li:last-child{margin-bottom:0}
+  .tip-list b{color:var(--ink)}
 
-  .btn.crimson{
-    background:var(--crimson);
-    border-color:var(--crimson);
-    color:var(--surface);
+  .reveal-box{
+    text-align:center;background:var(--gold-l);border-radius:16px;padding:24px 20px;margin-top:16px;
+    border:1.5px dashed var(--gold);
   }
-
-  .btn.crimson:hover:not(:disabled){
-    background:var(--crimson-hover);
-    border-color:var(--crimson-hover);
+  .reveal-box .to{
+    font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:clamp(32px,5vw,46px);font-weight:800;color:var(--red);line-height:1.15;margin:10px 0 14px;
   }
-
-  .btn.ghost{
-    background:transparent;
-    border-color:var(--rule-strong);
-    color:var(--ink);
-  }
-
-  .btn.ghost:hover:not(:disabled){
-    background:var(--surface-alt);
-  }
-
-  .btn.link{
-    background:transparent;
-    border-color:transparent;
-    color:var(--crimson);
-    padding:6px 8px;
-    text-decoration:underline;
-    text-underline-offset:3px;
-  }
-
-  .btn.link:hover:not(:disabled){
-    background:var(--tint-crimson);
-  }
-
-  .btn.small{
-    font-size:13px;
-    padding:7px 12px;
-  }
-
-  .btn.block{
-    width:100%;
-    margin-top:var(--sp-3);
-    padding:13px 20px;
-    font-size:15px;
-  }
-
-  /* Status notices */
-  .status{
-    margin-top:var(--sp-2);
-    padding:12px 14px;
-    border-radius:var(--radius);
-    border-left:3px solid var(--ink);
-    font-size:14px;
-    max-width:65ch;
-  }
-
-  .status.ok{
-    background:var(--tint-pine);
-    border-left-color:var(--pine);
-    color:var(--pine);
-  }
-
-  .status.warn{
-    background:var(--tint-crimson);
-    border-left-color:var(--crimson);
-    color:var(--crimson);
-  }
-
-  .status.info{
-    background:var(--tint-ochre);
-    border-left-color:var(--ink);
-    color:var(--ink);
-  }
-
-  /* Numbered rules ledger */
-  .portal-footer{
-    margin-top:var(--sp-4);
-    padding-top:var(--sp-3);
-    border-top:1px solid var(--rule);
-  }
-
-  .ledger-heading{
-    font-family:var(--font-mono);
-    font-size:11px;
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--ink-muted);
-    margin-bottom:var(--sp-2);
-  }
-
-  .rules-ledger{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:grid;
-    gap:var(--sp-2);
-  }
-
-  .rules-ledger li{
-    display:grid;
-    grid-template-columns:28px 1fr;
-    gap:var(--sp-2);
-    align-items:baseline;
-    font-size:14px;
-    color:var(--ink-muted);
-    max-width:62ch;
-  }
-
-  .rule-num{
-    font-family:var(--font-mono);
-    font-size:12px;
-    font-weight:600;
-    color:var(--pine);
-  }
-
-  .rules-ledger strong{
-    color:var(--ink);
-    font-weight:600;
-  }
-
-  /* Logged-in user bar & Match Slip */
-  .session-bar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:var(--sp-2);
-    padding-bottom:var(--sp-2);
-    border-bottom:1px solid var(--rule);
-  }
-
-  .session-user{
-    font-family:var(--font-display);
-    font-size:1.3rem;
-    font-weight:600;
-    color:var(--pine);
-    overflow-wrap:anywhere;
-  }
-
-  .session-sub{
-    font-family:var(--font-mono);
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-    color:var(--ink-muted);
-  }
-
-  .match-slip{
-    margin-top:var(--sp-3);
-    border:1px solid var(--rule-strong);
-    outline:1px solid var(--rule);
-    outline-offset:4px;
-    border-radius:var(--radius);
-    background:var(--bg);
-    padding:var(--sp-3);
-  }
-
-  .match-slip-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:var(--sp-1);
-    padding-bottom:var(--sp-2);
-    border-bottom:1px solid var(--rule);
-  }
-
-  .match-label{
-    font-family:var(--font-mono);
-    font-size:11px;
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color:var(--ink-muted);
-  }
-
-  .match-secret{
-    padding-top:var(--sp-2);
-    transition:filter 0.18s ease,opacity 0.18s ease;
-  }
-
-  .match-slip.is-veiled .match-secret{
-    filter:blur(9px);
-    opacity:0.35;
-    user-select:none;
-    pointer-events:none;
-  }
-
-  .match-intro{
-    font-size:14px;
-    color:var(--ink-muted);
-  }
-
-  .match-to{
-    font-family:var(--font-display);
-    font-size:clamp(1.85rem,4vw,2.65rem);
-    font-weight:700;
-    line-height:1.15;
-    color:var(--crimson);
-    margin:var(--sp-1) 0 var(--sp-2);
-    overflow-wrap:anywhere;
-  }
-
   .wish-box{
-    background:var(--surface);
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    padding:var(--sp-2);
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin:12px auto;max-width:480px;text-align:left;
+    line-height:1.6;font-size:14.5px;box-shadow:0 3px 12px rgba(60,40,10,.05);
   }
+  .wish-box b{color:var(--green);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 
-  .wish-title{
-    font-family:var(--font-mono);
-    font-size:11px;
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--pine);
-  }
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(20,28,24,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(3px)}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:20px;max-width:540px;width:100%;max-height:90vh;overflow:auto;padding:24px;position:relative}
+  .modal h3{font-size:21px;margin-bottom:6px}
+  .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}
 
-  .wish-body{
-    margin-top:var(--sp-1);
-    white-space:pre-line;
-    font-size:14.5px;
-    color:var(--ink);
-    overflow-wrap:anywhere;
-    max-width:60ch;
-  }
-
-  .wish-empty{
-    color:var(--ink-muted);
-    font-style:italic;
-  }
-
-  .contact-link{
-    margin-top:var(--sp-2);
-    padding-top:var(--sp-1);
-    border-top:1px solid var(--rule);
-    font-size:13.5px;
-  }
-
-  .contact-link a{
-    color:var(--pine);
-    font-weight:600;
-    text-decoration:underline;
-    text-underline-offset:3px;
-  }
-
-  .contact-link a:hover{
-    color:var(--pine-hover);
-  }
-
-  .slip-note{
-    margin-top:var(--sp-2);
-    font-size:13px;
-    color:var(--ink-muted);
-  }
-
-  .my-wish-panel{
-    margin-top:var(--sp-3);
-    padding:var(--sp-2);
-    background:var(--bg);
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-  }
-
-  .my-wish-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:var(--sp-2);
-  }
-
-  .my-wish-head strong{
-    font-size:14px;
-    color:var(--ink);
-  }
-
-  .my-wish-text{
-    margin-top:var(--sp-1);
-    font-size:14px;
-    color:var(--ink-muted);
-    white-space:pre-line;
-    overflow-wrap:anywhere;
-    max-width:60ch;
-  }
-
-  /* Right: Borderless editorial dossier */
-  .dossier{
-    padding-top:var(--sp-1);
-  }
-
-  .dossier-title{
-    font-size:1.35rem;
-    padding-bottom:var(--sp-1);
-    border-bottom:2px solid var(--rule-strong);
-  }
-
-  .meta-list{
-    margin:0;
-  }
-
-  .meta-row{
-    padding:var(--sp-2) 0;
-    border-bottom:1px solid var(--rule);
-  }
-
-  .meta-row dt{
-    font-family:var(--font-mono);
-    font-size:11px;
-    font-weight:500;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--ink-muted);
-    margin-bottom:4px;
-  }
-
-  .meta-row dd{
-    margin:0;
-    font-size:15px;
-    font-weight:500;
-    color:var(--ink);
-    overflow-wrap:anywhere;
-  }
-
-  /* Quiet negative-space interlude */
-  .interlude{
-    margin-top:var(--sp-6);
-    padding:var(--sp-6) 0;
-    border-top:1px solid var(--rule);
-    border-bottom:1px solid var(--rule);
-  }
-
-  .interlude-quote{
-    font-family:var(--font-display);
-    font-style:italic;
-    font-size:clamp(1.25rem,2.4vw,1.65rem);
-    line-height:1.4;
-    color:var(--ink);
-    max-width:54ch;
-  }
-
-  /* Indexed roster directory */
-  .roster-section{
-    margin-top:var(--sp-6);
-  }
-
-  .roster-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:var(--sp-2);
-    padding-bottom:var(--sp-1);
-    border-bottom:2px solid var(--rule-strong);
-  }
-
-  .roster-head h2{
-    font-size:1.45rem;
-  }
-
-  .roster-hint{
-    margin-top:var(--sp-2);
-    font-size:14px;
-    color:var(--ink-muted);
-    max-width:60ch;
-  }
-
-  .roster-grid{
-    list-style:none;
-    margin:var(--sp-3) 0 0;
-    padding:0;
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(176px,1fr));
-    gap:0 var(--sp-3);
-  }
-
-  .roster-item{
-    border-bottom:1px solid var(--rule);
-    display:flex;
-    align-items:center;
-    gap:var(--sp-1);
-    min-height:42px;
-  }
-
-  .roster-item.is-me{
-    background:var(--tint-pine);
-    padding:0 var(--sp-1);
-    border-bottom-color:var(--pine);
-  }
-
-  .roster-btn{
-    width:100%;
-    border:0;
-    background:transparent;
-    padding:8px 4px;
-    display:flex;
-    align-items:baseline;
-    gap:var(--sp-1);
-    font:inherit;
-    text-align:left;
-    color:var(--ink);
-    cursor:pointer;
-    transition:background-color 0.12s ease,color 0.12s ease;
-  }
-
-  .roster-btn:hover{
-    background:var(--surface-alt);
-    color:var(--pine);
-  }
-
-  .roster-static{
-    width:100%;
-    padding:8px 4px;
-    display:flex;
-    align-items:baseline;
-    gap:var(--sp-1);
-  }
-
-  .roster-idx{
-    font-family:var(--font-mono);
-    font-size:11px;
-    color:var(--ink-muted);
-    font-variant-numeric:tabular-nums;
-    flex:none;
-  }
-
-  .roster-name{
-    font-size:14.5px;
-    font-weight:500;
-    overflow-wrap:anywhere;
-  }
-
-  .roster-me-tag{
-    margin-left:auto;
-    font-family:var(--font-mono);
-    font-size:11px;
-    font-weight:600;
-    color:var(--pine);
-    flex:none;
-  }
-
-  .roster-empty{
-    grid-column:1 / -1;
-    padding:var(--sp-3) 0;
-    color:var(--ink-muted);
-    font-style:italic;
-  }
-
-  /* Colophon footer */
-  .colophon{
-    margin-top:var(--sp-8);
-    padding-top:var(--sp-2);
-    border-top:1px solid var(--rule);
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:var(--sp-2);
-    font-size:13px;
-    color:var(--ink-muted);
-  }
-
-  .colophon-meta{
-    font-family:var(--font-mono);
-    font-size:12px;
-  }
-
-  /* Loading skeletons */
-  @keyframes pulseFade{
-    0%,100%{opacity:0.45}
-    50%{opacity:0.9}
-  }
-
-  .skeleton-line{
-    height:16px;
-    border-radius:var(--radius);
-    background:var(--surface-alt);
-    animation:pulseFade 1.4s ease-in-out infinite;
-  }
-
-  .skeleton-stack{
-    display:grid;
-    gap:var(--sp-2);
-  }
-
-  /* Modal & Organizer Dashboard */
-  .overlay{
-    position:fixed;
-    inset:0;
-    background:rgba(24,32,27,0.64);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:var(--sp-2);
-    z-index:50;
-  }
-
-  .overlay.open{
-    display:flex;
-  }
-
-  .modal{
-    background:var(--surface);
-    border:1px solid var(--rule-strong);
-    border-radius:var(--radius);
-    max-width:600px;
-    width:100%;
-    max-height:90vh;
-    overflow:auto;
-    padding:var(--sp-4);
-    position:relative;
-  }
-
-  .modal:focus{
-    outline:none;
-  }
-
-  .modal h3{
-    font-size:1.5rem;
-    padding-right:var(--sp-4);
-    margin-bottom:var(--sp-1);
-  }
-
-  .modal-close{
-    position:absolute;
-    top:var(--sp-2);
-    right:var(--sp-2);
-    width:32px;
-    height:32px;
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--font-mono);
-    font-size:18px;
-    line-height:1;
-    cursor:pointer;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-  }
-
-  .modal-close:hover{
-    background:var(--surface-alt);
-  }
-
-  .org h4{
-    font-family:var(--font-sans);
-    font-size:14px;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:0.04em;
-    color:var(--ink);
-    margin:var(--sp-3) 0 var(--sp-1);
-  }
-
-  .org-section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:var(--sp-1);
-    margin:var(--sp-3) 0 var(--sp-1);
-    padding-top:var(--sp-2);
-    border-top:1px solid var(--rule);
-  }
-
-  .org-section-head h4{
-    margin:0;
-  }
-
+  /* organizer modal styles */
+  .org h4{font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:16px;margin:18px 0 6px}
+  .rule{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#faf7f1;border-radius:10px;margin-bottom:6px;font-size:14px}
+  .rule .del{border:0;background:none;color:var(--red);font-size:18px;cursor:pointer}
+  .grid3{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center}
+  .grid3 span{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:8px 6px;border-bottom:1px solid var(--line)}
+  td.arrow{color:var(--muted);width:30px;text-align:center}
+  .org-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 6px}
+  .org-section-head h4{margin:0}
   .pairings-hidden{
-    padding:var(--sp-2);
-    background:var(--bg);
-    border:1px dashed var(--rule-strong);
-    border-radius:var(--radius);
-    color:var(--ink-muted);
-    font-size:14px;
-    text-align:center;
+    padding:16px 14px;background:#faf7f1;border:1px dashed var(--line);border-radius:12px;
+    color:var(--muted);font-size:14px;text-align:center;
   }
 
-  table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:14px;
-  }
-
-  th{
-    font-family:var(--font-mono);
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--ink-muted);
-    text-align:left;
-    padding:var(--sp-1) 6px;
-    border-bottom:2px solid var(--rule-strong);
-  }
-
-  td{
-    padding:var(--sp-1) 6px;
-    border-bottom:1px solid var(--rule);
-    overflow-wrap:anywhere;
-  }
-
-  td.arrow{
-    color:var(--ink-muted);
-    width:28px;
-    text-align:center;
-  }
-
-  .passcode-list{
-    max-height:176px;
-    overflow-y:auto;
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    background:var(--bg);
-    padding:0 var(--sp-2);
-  }
-
-  .passcode-row{
-    display:flex;
-    justify-content:space-between;
-    gap:var(--sp-2);
-    padding:8px 0;
-    font-size:13.5px;
-    border-bottom:1px solid var(--rule);
-  }
-
-  .passcode-row:last-child{
-    border-bottom:0;
-  }
-
-  .mono{
-    font-family:var(--font-mono);
-    font-variant-numeric:tabular-nums;
-  }
-
-  .rule-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:var(--sp-2);
-    padding:8px 12px;
-    background:var(--bg);
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    margin-bottom:var(--sp-1);
-    font-size:14px;
-  }
-
-  .rule-del{
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    background:var(--surface);
-    color:var(--crimson);
-    font-size:14px;
-    font-weight:600;
-    padding:2px 8px;
-    cursor:pointer;
-  }
-
-  .rule-del:hover:not(:disabled){
-    background:var(--tint-crimson);
-    border-color:var(--crimson);
-  }
-
-  .rule-builder{
-    display:grid;
-    grid-template-columns:1fr auto 1fr auto;
-    gap:var(--sp-1);
-    align-items:center;
-    margin-top:var(--sp-1);
-  }
-
-  .rule-builder span{
-    color:var(--ink-muted);
-    font-size:13px;
-    white-space:nowrap;
-  }
-
-  @media (max-width:860px){
-    .page{padding:var(--sp-3) var(--sp-2) var(--sp-6)}
-    .masthead{grid-template-columns:1fr;gap:var(--sp-3);margin-bottom:var(--sp-4)}
-    .masthead-specs{padding:var(--sp-2) 0 0;border-left:0;border-top:1px solid var(--rule)}
-    .workspace{grid-template-columns:1fr;gap:var(--sp-4)}
-    .portal{padding:var(--sp-3)}
-    .interlude{margin-top:var(--sp-4);padding:var(--sp-4) 0}
-    .roster-section{margin-top:var(--sp-4)}
-    .colophon{margin-top:var(--sp-6)}
-  }
-
-  @media (max-width:560px){
-    .rule-builder{grid-template-columns:1fr;align-items:stretch}
-    .modal{padding:var(--sp-3)}
-  }
-
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-      animation-duration:0.01ms !important;
-      animation-iteration-count:1 !important;
-      transition-duration:0.01ms !important;
-      scroll-behavior:auto !important;
-    }
-  }
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+  .snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
 </style>
 </head>
 <body>
+<canvas class="snow-canvas" id="snowCanvas"></canvas>
 
-<div class="page">
-  <header class="masthead">
-    <div>
-      <p class="kicker">PHIÊN BẢN 2026 · TP. HCM</p>
-      <h1 id="evTitle">Secret Santa 2026: Once bitten, twice shy ~</h1>
-      <p class="masthead-sub">Chọn tên của bạn và nhập mã 4 số để mở phiếu người nhận quà.</p>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg class="orn" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="27" y="4" width="10" height="8" rx="2" fill="#c99a2e"/>
+        <circle cx="32" cy="38" r="24" fill="#b3261e"/>
+        <path d="M10 32 Q32 24 54 32 L54 38 Q32 30 10 38Z" fill="#fbf1d9" opacity=".9"/>
+        <circle cx="22" cy="46" r="3" fill="#fbf1d9"/><circle cx="32" cy="49" r="3" fill="#fbf1d9"/><circle cx="42" cy="46" r="3" fill="#fbf1d9"/>
+        <circle cx="24" cy="28" r="5" fill="#fff" opacity=".25"/>
+      </svg>
+      <div>
+        <h1 id="evTitle">Secret Santa 2026: Once bitten, twice shy ~</h1>
+        <div class="sub" id="sub">Cổng tra cứu ghép cặp trao quà</div>
+      </div>
     </div>
-    <dl class="masthead-specs" id="mastheadSpecs">
-      <div class="spec-row"><dt>Ngày</dt><dd>30/12/2026</dd></div>
-      <div class="spec-row"><dt>Giờ</dt><dd>10H00’ - 13H00’</dd></div>
-      <div class="spec-row"><dt>Ngân sách</dt><dd>200.000 VNĐ</dd></div>
-    </dl>
+    <div class="badge-tag">
+      <span>🎄 30/12/2026</span> · <span>💸 200k VNĐ</span>
+    </div>
   </header>
 
-  <main>
-    <section class="workspace" aria-label="Cổng tra cứu và thông tin sự kiện">
-      <section class="portal" id="loginCard" aria-labelledby="portalHeading">
-        <div class="portal-head">
-          <h2 id="portalHeading">Phiếu bốc thăm</h2>
-          <span class="mono-tag" id="drawStatusTag">Đang tải…</span>
+  <div class="main-grid">
+    <!-- LEFT: LOGIN & MATCH REVEAL -->
+    <div style="height:100%">
+      <section class="card portal-card" id="loginCard">
+        <div>
+          <h2>🎁 Tìm Người Nhận Quà</h2>
+          <div id="authContent"></div>
         </div>
 
-        <div id="authContent">
-          <div class="skeleton-stack" aria-hidden="true">
-            <div class="skeleton-line" style="width:72%"></div>
-            <div class="skeleton-line" style="width:100%;height:42px"></div>
-            <div class="skeleton-line" style="width:100%;height:42px"></div>
-            <div class="skeleton-line" style="width:45%;height:44px"></div>
+        <div id="portalFooter">
+          <div class="rules-tip">
+            <div class="tip-title">✨ Luật chơi Secret Santa</div>
+            <ul class="tip-list">
+              <li>🤫 <b>Tuyệt đối giữ bí mật:</b> Giữ kín người bạn tặng quà cho đến lúc khui quà nhé!</li>
+              <li>🎁 <b>Xem danh sách mong muốn:</b> Chọn một món quà từ 3 gợi ý quà của người ấy.</li>
+              <li>💸 <b>Ngân sách quà tặng:</b> Giá trị món quà trong khoảng ~200.000 VNĐ.</li>
+            </ul>
           </div>
         </div>
+      </section>
+    </div>
 
-        <div class="portal-footer" id="portalFooter">
-          <p class="ledger-heading">Thể lệ trao quà</p>
-          <ol class="rules-ledger">
-            <li>
-              <span class="rule-num">01</span>
-              <span><strong>Giữ bí mật người nhận:</strong> Không tiết lộ tên người bạn tặng cho đến lúc khui quà tại Viva To Go Coffee.</span>
-            </li>
-            <li>
-              <span class="rule-num">02</span>
-              <span><strong>Chọn theo gợi ý:</strong> Tham khảo 3 món quà người ấy đã ghi, hoặc tự chọn nếu họ để trống.</span>
-            </li>
-            <li>
-              <span class="rule-num">03</span>
-              <span><strong>Gói quà đúng ngân sách:</strong> Giá trị quà quanh mức 200.000 VNĐ, gói kín và ghi rõ tên người nhận.</span>
-            </li>
-          </ol>
-        </div>
+    <!-- RIGHT: EVENT DETAILS & PARTICIPANTS -->
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <section class="card">
+        <h2>🎄 Thông tin sự kiện</h2>
+        <div id="eventGrid" class="event-grid"></div>
       </section>
 
-      <aside class="dossier" aria-labelledby="eventHeading">
-        <h2 id="eventHeading" class="dossier-title">Thông tin buổi tiệc</h2>
-        <dl id="eventGrid" class="meta-list">
-          <div class="meta-row"><dt>Ngày</dt><dd><div class="skeleton-line" style="width:60%"></div></dd></div>
-          <div class="meta-row"><dt>Địa điểm</dt><dd><div class="skeleton-line" style="width:88%"></div></dd></div>
-          <div class="meta-row"><dt>Ngân sách</dt><dd><div class="skeleton-line" style="width:45%"></div></dd></div>
-        </dl>
-      </aside>
-    </section>
+      <section class="card" style="flex:1">
+        <div class="row" style="justify-content:space-between">
+          <h2>🧑‍🤝‍🧑 Người tham gia</h2>
+          <span class="pill" id="partCount">22 người</span>
+        </div>
+        <p class="hint" style="margin:4px 0 10px">Mỗi người đều có một người nhận quà bí mật trong vòng trao quà:</p>
+        <div class="chips" id="partChips"></div>
+      </section>
+    </div>
+  </div>
 
-    <section class="interlude" aria-label="Lưu ý buổi tiệc">
-      <p class="interlude-quote" id="eventNoteText">Gói quà, ghi tên người nhận và giữ bí mật cho đến buổi tiệc nhé!</p>
-    </section>
-
-    <section class="roster-section" aria-labelledby="rosterHeading">
-      <div class="roster-head">
-        <h2 id="rosterHeading">Danh sách tham gia</h2>
-        <span class="mono-tag" id="partCount">—</span>
-      </div>
-      <p class="roster-hint" id="rosterHint">Nhấn vào tên của bạn để chọn nhanh trong khung đăng nhập.</p>
-      <ol class="roster-grid" id="partChips">
-        <li class="roster-item"><div class="skeleton-line" style="width:80%"></div></li>
-        <li class="roster-item"><div class="skeleton-line" style="width:65%"></div></li>
-        <li class="roster-item"><div class="skeleton-line" style="width:74%"></div></li>
-        <li class="roster-item"><div class="skeleton-line" style="width:58%"></div></li>
-      </ol>
-    </section>
-  </main>
-
-  <footer class="colophon">
-    <span id="footTitle">Secret Santa 2026: Once bitten, twice shy ~</span>
-    <span id="footMeta" class="colophon-meta">Viva To Go Coffee · 30/12/2026</span>
-  </footer>
+  <div class="foot">Secret Santa 2026: Once bitten, twice shy ~ · Suỵt... nhớ giữ bí mật người nhận quà cho đến buổi tiệc nhé! 🎁</div>
 </div>
 
-<div class="overlay" id="overlay" aria-hidden="true">
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"></div>
-</div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 
 <script>
 (function(){
@@ -1101,103 +224,84 @@ const DEFAULT_EVENT = {
 
 const AUTH_KEY = "secret-santa-auth-session";
 const HIDE_PAIRINGS_KEY = "secret-santa-hide-pairings";
-
 let hidePairings = true;
 try {
   const savedHide = localStorage.getItem(HIDE_PAIRINGS_KEY);
   if (savedHide !== null) hidePairings = savedHide === "true";
 } catch(e){}
-
 function setHidePairings(val){
   hidePairings = !!val;
   try { localStorage.setItem(HIDE_PAIRINGS_KEY, String(hidePairings)); } catch(e){}
 }
-
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-let lastFocusedEl = null;
-let activeAdminTrigger = null;
 
 function renderContactLink(raw){
   const v = String(raw == null ? "" : raw).trim();
   if (!v) return "";
   if (/^https?:\/\//i.test(v)) {
-    return `<div class="contact-link"><a href="${esc(v)}" target="_blank" rel="noopener">Facebook liên hệ ↗</a></div>`;
+    return `<div style="margin-top:10px;font-size:13.5px"><a href="${esc(v)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none">🔗 Facebook liên hệ</a></div>`;
   }
   if (/^(www\.)?(facebook\.com|fb\.com|m\.facebook\.com)\//i.test(v)) {
-    return `<div class="contact-link"><a href="https://${esc(v)}" target="_blank" rel="noopener">Facebook liên hệ ↗</a></div>`;
+    return `<div style="margin-top:10px;font-size:13.5px"><a href="https://${esc(v)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none">🔗 Facebook liên hệ</a></div>`;
   }
-  return `<div class="contact-link">Liên hệ: ${esc(v)}</div>`;
+  return `<div style="margin-top:10px;font-size:13.5px;color:var(--green);font-weight:600">🔗 Liên hệ: ${esc(v)}</div>`;
 }
 
-function openModal(html){
-  if (!$("overlay").classList.contains("open")) {
-    lastFocusedEl = document.activeElement;
-  }
-  $("modal").innerHTML = '<button type="button" class="modal-close" data-close aria-label="Đóng hộp thoại">×</button>' + html;
-  $("overlay").classList.add("open");
-  $("overlay").setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  const focusTarget = $("modal").querySelector("input, textarea, select, button:not([data-close])") || $("modal");
-  setTimeout(() => { if (focusTarget) focusTarget.focus(); }, 20);
-}
-
-function closeModal(){
-  $("overlay").classList.remove("open");
-  $("overlay").setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  $("modal").innerHTML = "";
-  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-    try { lastFocusedEl.focus(); } catch(e){}
-  }
-  lastFocusedEl = null;
-}
-
-$("overlay").addEventListener("click", e => {
-  if (e.target.id === "overlay" || e.target.hasAttribute("data-close")) closeModal();
-});
-
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && $("overlay").classList.contains("open")) {
-    e.preventDefault();
-    closeModal();
-    return;
-  }
-  if ((e.shiftKey && (e.key === "O" || e.key === "o")) || (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a"))){
-    if (!/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")){
-      if (typeof activeAdminTrigger === "function") activeAdminTrigger();
-    }
-  }
-});
-
+function openModal(html){ $("modal").innerHTML = '<button class="x" data-close>&times;</button>' + html; $("overlay").classList.add("open"); }
+function closeModal(){ $("overlay").classList.remove("open"); $("modal").innerHTML = ""; }
+$("overlay").addEventListener("click", e => { if (e.target.id === "overlay" || e.target.hasAttribute("data-close")) closeModal(); });
 function copyText(text, btn){
-  const done = () => {
-    if (btn){
-      const o = btn.textContent;
-      btn.textContent = "Đã sao chép";
-      setTimeout(() => { btn.textContent = o; }, 1400);
-    }
-  };
+  const done = () => { if (btn){ const o = btn.textContent; btn.textContent = "Đã sao chép ✓"; setTimeout(() => btn.textContent = o, 1400); } };
   try { navigator.clipboard.writeText(text).then(done); } catch(e){}
 }
 
-function setBtnBusy(btn, busy, busyLabel){
-  if (!btn) return;
-  if (busy){
-    if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
-    btn.disabled = true;
-    if (busyLabel) btn.textContent = busyLabel;
-  } else {
-    btn.disabled = false;
-    if (btn.dataset.origLabel){
-      btn.textContent = btn.dataset.origLabel;
-      delete btn.dataset.origLabel;
-    }
-  }
-}
+// Gentle falling snow on canvas
+(function initSnow(){
+  const canvas = $("snowCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  const flakes = [];
 
-async function init(checkAdminUrl){
+  function resize(){
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  for (let i = 0; i < 40; i++){
+    flakes.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.5 + 1,
+      vy: Math.random() * 0.8 + 0.3,
+      vx: Math.random() * 0.4 - 0.2,
+      o: Math.random() * 0.35 + 0.1
+    });
+  }
+
+  function loop(){
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#c99a2e";
+    flakes.forEach(f => {
+      ctx.beginPath();
+      ctx.globalAlpha = f.o;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      f.y += f.vy;
+      f.x += f.vx;
+      if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+      if (f.x > width) f.x = 0;
+      if (f.x < 0) f.x = width;
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+async function init(){
   let serverData = null;
 
   try {
@@ -1208,18 +312,7 @@ async function init(checkAdminUrl){
   } catch(e){}
 
   if (!serverData || !serverData.ok){
-    const tag = $("drawStatusTag");
-    tag.textContent = "Mất kết nối";
-    tag.className = "mono-tag is-error";
-    $("authContent").innerHTML = `
-      <div class="status warn">Không thể kết nối đến máy chủ Secret Santa. Vui lòng tải lại trang hoặc thử lại.</div>
-      <button type="button" class="btn block" id="retryInitBtn">Thử kết nối lại</button>
-    `;
-    $("retryInitBtn").onclick = () => {
-      tag.textContent = "Đang tải…";
-      tag.className = "mono-tag";
-      init(false);
-    };
+    $("authContent").innerHTML = `<div class="status warn">Không thể kết nối đến máy chủ Secret Santa. Vui lòng tải lại trang hoặc thử lại.</div>`;
     return;
   }
 
@@ -1228,50 +321,25 @@ async function init(checkAdminUrl){
   names.sort((a,b) => a.localeCompare(b, "vi"));
 
   $("evTitle").textContent = event.title;
-  $("footTitle").textContent = event.title;
   document.title = event.title;
 
-  const shortPlace = String(event.place || "").split(",")[0].trim() || "Viva To Go Coffee";
-  const shortDate = (String(event.date || "").match(/\d{1,2}\/\d{1,2}\/\d{4}/) || [])[0] || event.date || "";
-  $("footMeta").textContent = [shortPlace, shortDate].filter(Boolean).join(" · ");
-
-  const specItems = [
-    ["Ngày", shortDate || event.date],
-    ["Giờ", event.time],
-    ["Ngân sách", event.budget]
-  ].filter(x => x[1]);
-  $("mastheadSpecs").innerHTML = specItems.map(([k, v]) => `
-    <div class="spec-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>
-  `).join("");
-
-  const drawTag = $("drawStatusTag");
-  if (serverData.drawn){
-    drawTag.textContent = "Đã bốc thăm";
-    drawTag.className = "mono-tag is-drawn";
-  } else {
-    drawTag.textContent = "Chưa bốc thăm";
-    drawTag.className = "mono-tag";
-  }
-
-  // Render Event Dossier
+  // Render Event Details
   const eventItems = [
-    ["Ngày", event.date],
-    ["Thời gian", event.time],
-    ["Ngân sách", event.budget],
-    ["Địa điểm", event.place]
+    ["📅 Ngày", event.date],
+    ["⏰ Thời gian", event.time],
+    ["💸 Ngân sách", event.budget],
+    ["📍 Địa điểm", event.place, "wide"],
+    ["📝 Lưu ý", event.note, "wide"]
   ].filter(x => x[1]);
 
-  $("eventGrid").innerHTML = eventItems.map(([k, v]) => `
-    <div class="meta-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>
+  $("eventGrid").innerHTML = eventItems.map(([k, v, c]) => `
+    <div class="ev ${c || ""}"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>
   `).join("");
-
-  $("eventNoteText").textContent = event.note || DEFAULT_EVENT.note;
 
   // Render Participants
   $("partCount").textContent = names.length + " người";
 
   let session = null;
-  let revealHidden = false;
   try { session = JSON.parse(sessionStorage.getItem(AUTH_KEY)); } catch(e){}
 
   async function refreshSessionFromServer(){
@@ -1302,53 +370,10 @@ async function init(checkAdminUrl){
   await refreshSessionFromServer();
 
   function renderChips(){
-    const listEl = $("partChips");
-    const hintEl = $("rosterHint");
     const myName = session && session.user && session.user.name;
-
-    if (!names.length){
-      hintEl.textContent = "Danh sách hiện chưa có người tham gia.";
-      listEl.innerHTML = `<li class="roster-empty">Chưa có người tham gia nào được cấu hình.</li>`;
-      return;
-    }
-
-    if (!session){
-      hintEl.textContent = "Nhấn vào tên của bạn để chọn nhanh trong khung đăng nhập.";
-      listEl.innerHTML = names.map((n, i) => `
-        <li class="roster-item">
-          <button type="button" class="roster-btn" data-pick-name="${esc(n)}">
-            <span class="roster-idx">${String(i + 1).padStart(2, "0")}</span>
-            <span class="roster-name">${esc(n)}</span>
-          </button>
-        </li>
-      `).join("");
-
-      listEl.querySelectorAll("[data-pick-name]").forEach(btn => {
-        btn.onclick = () => {
-          const select = $("loginName");
-          if (select){
-            select.value = btn.dataset.pickName;
-          }
-          $("loginCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          const pass = $("loginPass");
-          if (pass) pass.focus();
-        };
-      });
-    } else {
-      hintEl.textContent = `Đang xem phiếu của ${myName}.`;
-      listEl.innerHTML = names.map((n, i) => {
-        const isMe = myName === n;
-        return `
-          <li class="roster-item ${isMe ? "is-me" : ""}">
-            <div class="roster-static">
-              <span class="roster-idx">${String(i + 1).padStart(2, "0")}</span>
-              <span class="roster-name">${esc(n)}</span>
-              ${isMe ? '<span class="roster-me-tag">(Bạn)</span>' : ""}
-            </div>
-          </li>
-        `;
-      }).join("");
-    }
+    $("partChips").innerHTML = names.map(n => `
+      <span class="chip ${myName === n ? "me" : ""}">🎁 ${esc(n)}</span>
+    `).join("");
   }
 
   function renderAuth(){
@@ -1359,23 +384,19 @@ async function init(checkAdminUrl){
       portalFooter.style.display = "block";
       area.innerHTML = `
         <p class="hint">Chọn tên của bạn trong danh sách và nhập mã xác nhận 4 chữ số.</p>
+        
+        <label for="loginName">Tên của bạn</label>
+        <select id="loginName">
+          <option value="">-- Chọn tên của bạn --</option>
+          ${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
+        </select>
 
-        <div class="field-group">
-          <label for="loginName">Tên của bạn</label>
-          <select id="loginName">
-            <option value="">-- Chọn tên của bạn --</option>
-            ${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="loginPass">Mã xác nhận</label>
-          <input id="loginPass" type="password" placeholder="VD: 1234" maxlength="20" autocomplete="off">
-        </div>
+        <label for="loginPass">Mã xác nhận</label>
+        <input id="loginPass" type="password" placeholder="VD: 1234" maxlength="20" autocomplete="off">
 
         <div id="loginErr"></div>
 
-        <button type="button" class="btn crimson block" id="loginBtn">Xem người nhận quà</button>
+        <button class="btn red big" id="loginBtn">Xem Người Nhận Quà 🎁</button>
       `;
 
       $("loginBtn").onclick = doLogin;
@@ -1386,81 +407,51 @@ async function init(checkAdminUrl){
       const match = session.match;
       const isOrganizer = session.isOrganizer;
 
-      if (session.drawn){
-        drawTag.textContent = "Đã bốc thăm";
-        drawTag.className = "mono-tag is-drawn";
-      } else {
-        drawTag.textContent = "Chưa bốc thăm";
-        drawTag.className = "mono-tag";
-      }
-
       let matchHtml = "";
       if (!session.drawn){
         matchHtml = `<div class="status info">Chưa bốc thăm ghép cặp. Hãy quay lại sau nhé!</div>`;
       } else if (match){
         matchHtml = `
-          <div class="match-slip ${revealHidden ? "is-veiled" : ""}" id="matchSlip">
-            <div class="match-slip-head">
-              <span class="match-label">PHIẾU GHÉP CẶP · BÍ MẬT</span>
-              <button type="button" class="btn ghost small" id="toggleRevealBtn" aria-pressed="${revealHidden}">${revealHidden ? "Hiện kết quả" : "Che kết quả"}</button>
+          <div class="reveal-box">
+            <div class="hint" style="margin:0;font-size:15px;color:#7a5a13">🎅 <b>${esc(user.name)}</b>, bạn là Secret Santa của:</div>
+            <div class="to">${esc(match.name)}</div>
+            <div class="wish-box">
+              <b>🎁 Danh sách quà mong muốn:</b>
+              <div style="margin-top:6px;white-space:pre-line;color:var(--ink)">${match.wishlist ? esc(match.wishlist) : "<i>Quà gì cũng nhận!</i>"}</div>
+              ${renderContactLink(match.fb)}
             </div>
-            <div class="match-secret" aria-hidden="${revealHidden}">
-              <p class="match-intro"><b>${esc(user.name)}</b>, bạn là Secret Santa của:</p>
-              <div class="match-to">${esc(match.name)}</div>
-              <div class="wish-box">
-                <div class="wish-title">Gợi ý quà mong muốn</div>
-                <div class="wish-body">${match.wishlist ? esc(match.wishlist) : '<span class="wish-empty">Người này chưa ghi gợi ý — tùy bạn chọn một món thật hợp ý.</span>'}</div>
-                ${renderContactLink(match.fb)}
-              </div>
-              <p class="slip-note">Nhớ giữ kín tên người nhận cho đến lúc khui quà tại buổi tiệc.</p>
-            </div>
+            <p class="hint" style="margin:12px 0 0">Suỵt... Giữ bí mật cho đến buổi tiệc nhé! 🤫</p>
           </div>
         `;
       }
 
       area.innerHTML = `
-        <div class="session-bar">
+        <div class="row" style="justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)">
           <div>
-            <div class="session-user">Xin chào, ${esc(user.name)}</div>
-            <div class="session-sub">Đã xác thực phiếu cá nhân</div>
+            <div style="font-size:17px;font-weight:700;color:var(--green)">👋 Xin chào, ${esc(user.name)}!</div>
+            <div class="hint" style="margin:0">Đăng nhập thành công</div>
           </div>
           <div class="row">
-            ${isOrganizer ? '<button type="button" class="btn ghost small" id="orgQuickBtn">Bảng quản trị</button>' : ''}
-            <button type="button" class="btn link small" id="logoutBtn">Đăng xuất</button>
+            ${isOrganizer ? '<button class="btn small" id="orgQuickBtn" style="background:var(--gold);color:#fff">Bảng quản trị</button>' : ''}
+            <button class="btn small link" id="logoutBtn" style="color:var(--red)">Đăng xuất</button>
           </div>
         </div>
 
         ${matchHtml}
 
-        <div class="my-wish-panel">
-          <div class="my-wish-head">
-            <strong>Danh sách quà bạn đã gửi</strong>
-            <button type="button" class="btn ghost small" id="editWishBtn">Chỉnh sửa</button>
+        <div style="margin-top:16px;padding:14px 16px;background:#fbfbfb;border-radius:14px;border:1px solid var(--line)">
+          <div class="row" style="justify-content:space-between">
+            <b style="font-size:14px;color:var(--ink)">Danh sách quà bạn đã gửi:</b>
+            <button class="btn small ghost" id="editWishBtn">Chỉnh sửa</button>
           </div>
-          <div class="my-wish-text">${user.wishlist ? esc(user.wishlist) : "<i>Chưa có gợi ý nào.</i>"}</div>
+          <div style="font-size:14px;margin-top:5px;color:var(--muted);white-space:pre-line">${user.wishlist ? esc(user.wishlist) : "<i>Chưa có</i>"}</div>
         </div>
       `;
-
-      if ($("toggleRevealBtn")){
-        $("toggleRevealBtn").onclick = () => {
-          revealHidden = !revealHidden;
-          const slip = $("matchSlip");
-          const btn = $("toggleRevealBtn");
-          const secret = slip ? slip.querySelector(".match-secret") : null;
-          if (slip) slip.classList.toggle("is-veiled", revealHidden);
-          if (btn){
-            btn.textContent = revealHidden ? "Hiện kết quả" : "Che kết quả";
-            btn.setAttribute("aria-pressed", String(revealHidden));
-          }
-          if (secret) secret.setAttribute("aria-hidden", String(revealHidden));
-        };
-      }
 
       if ($("orgQuickBtn")) $("orgQuickBtn").onclick = () => openOrganizerModal(session.passcode);
 
       $("logoutBtn").onclick = () => {
         session = null;
-        revealHidden = false;
         try { sessionStorage.removeItem(AUTH_KEY); } catch(e){}
         renderAuth();
         renderChips();
@@ -1468,22 +459,16 @@ async function init(checkAdminUrl){
 
       $("editWishBtn").onclick = () => {
         openModal(`
-          <h3 id="modalTitle">Chỉnh sửa danh sách quà</h3>
+          <h3>Chỉnh sửa danh sách quà</h3>
           <p class="hint">Cập nhật 3 món quà bạn muốn Secret Santa tặng cho mình:</p>
-          <div class="field-group">
-            <label for="newWish">Danh sách gợi ý</label>
-            <textarea id="newWish">${esc(user.wishlist || "")}</textarea>
-          </div>
+          <textarea id="newWish" style="min-height:120px">${esc(user.wishlist || "")}</textarea>
           <div id="wishMsg"></div>
-          <div class="row" style="margin-top:var(--sp-2);justify-content:flex-end">
-            <button type="button" class="btn ghost" data-close>Hủy</button>
-            <button type="button" class="btn" id="saveWish">Lưu thay đổi</button>
+          <div class="row" style="margin-top:14px;justify-content:flex-end">
+            <button class="btn" id="saveWish">Lưu thay đổi</button>
           </div>
         `);
         $("saveWish").onclick = async () => {
-          const btn = $("saveWish");
           const w = $("newWish").value.trim();
-          setBtnBusy(btn, true, "Đang lưu…");
           try {
             const res = await fetch('/api/update-wishlist', {
               method: 'POST',
@@ -1502,8 +487,6 @@ async function init(checkAdminUrl){
             }
           } catch(e){
             $("wishMsg").innerHTML = `<div class="status warn">Lỗi khi lưu.</div>`;
-          } finally {
-            setBtnBusy(btn, false);
           }
         };
       };
@@ -1514,7 +497,6 @@ async function init(checkAdminUrl){
     const name = $("loginName").value;
     const passcode = $("loginPass").value.trim();
     const errBox = $("loginErr");
-    const btn = $("loginBtn");
     errBox.innerHTML = "";
 
     if (!name){
@@ -1526,7 +508,6 @@ async function init(checkAdminUrl){
       return;
     }
 
-    setBtnBusy(btn, true, "Đang kiểm tra…");
     try {
       const res = await fetch('/api/login', {
         method: 'POST',
@@ -1546,18 +527,15 @@ async function init(checkAdminUrl){
         isOrganizer: data.isOrganizer,
         passcode: passcode
       };
-      revealHidden = false;
       sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
       renderAuth();
       renderChips();
     } catch(e){
       errBox.innerHTML = `<div class="status warn">Lỗi kết nối.</div>`;
-    } finally {
-      if ($("loginBtn")) setBtnBusy($("loginBtn"), false);
     }
   }
 
-  /* ---------------- ORGANIZER DASHBOARD ---------------- */
+  /* ---------------- ORGANIZER DASHBOARD (Secret / Admin Access) ---------------- */
   async function openOrganizerModal(pw, msg, preloadedData){
     let adminData = preloadedData || null;
     if (!adminData){
@@ -1588,13 +566,13 @@ async function init(checkAdminUrl){
 
     openModal(`
       <div class="org">
-        <h3 id="modalTitle">Bảng quản trị</h3>
+        <h3>🎩 Bảng quản trị</h3>
         <p class="hint">Quản lý ghép cặp Secret Santa, bốc thăm lại và danh sách người tham gia.</p>
         ${msg ? `<div class="status ${msg[0]}">${esc(msg[1])}</div>` : ""}
 
-        <div class="row" style="margin:var(--sp-2) 0">
-          <button type="button" class="btn crimson" id="dashDrawBtn">Bốc thăm lại</button>
-          <button type="button" class="btn ghost small" id="dashCopyBtn">Sao chép danh sách ghép cặp</button>
+        <div class="row" style="margin:14px 0 18px">
+          <button class="btn red" id="dashDrawBtn">🎲 Bốc thăm lại</button>
+          <button class="btn ghost small" id="dashCopyBtn">Sao chép danh sách ghép cặp</button>
         </div>
 
         <div class="org-section-head">
@@ -1603,10 +581,10 @@ async function init(checkAdminUrl){
         </div>
         <div id="pairingsContainer"></div>
 
-        <h4>Người tham gia &amp; Mã xác nhận</h4>
-        <div class="passcode-list">
+        <h4>Người tham gia & Mã xác nhận</h4>
+        <div style="max-height:160px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#faf8f5">
           ${participants.map(p => `
-            <div class="passcode-row">
+            <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid #efe8dd">
               <span><b>${esc(p.name)}</b></span>
               <span class="mono">Mã: <b>${esc(p.passcode)}</b></span>
             </div>
@@ -1614,25 +592,25 @@ async function init(checkAdminUrl){
         </div>
 
         <h4>Cặp bắt buộc</h4>
-        ${forced.map((f, i) => `<div class="rule-item"><span>${esc(f[0])} → <b>${esc(f[1])}</b></span><button type="button" class="rule-del" data-del-f="${i}" aria-label="Xóa cặp bắt buộc">×</button></div>`).join("") || '<p class="hint">Chưa có.</p>'}
-        <div class="rule-builder">
-          <select id="fGiver" aria-label="Người tặng bắt buộc">${opts("Người tặng…")}</select>
+        ${forced.map((f, i) => `<div class="rule"><span>${esc(f[0])} → <b>${esc(f[1])}</b></span><button class="del" data-del-f="${i}">×</button></div>`).join("") || '<p class="hint">Chưa có.</p>'}
+        <div class="grid3" style="margin-top:8px">
+          <select id="fGiver">${opts("Người tặng…")}</select>
           <span>tặng cho</span>
-          <select id="fRecv" aria-label="Người nhận bắt buộc">${opts("Người nhận…")}</select>
-          <button type="button" class="btn small" id="addForced">Thêm</button>
+          <select id="fRecv">${opts("Người nhận…")}</select>
+          <button class="btn small" id="addForced">Thêm</button>
         </div>
 
         <h4>Cặp loại trừ</h4>
-        ${excl.map((x, i) => `<div class="rule-item"><span>${esc(x[0])} × ${esc(x[1])}</span><button type="button" class="rule-del" data-del-x="${i}" aria-label="Xóa cặp loại trừ">×</button></div>`).join("") || '<p class="hint">Chưa có.</p>'}
-        <div class="rule-builder">
-          <select id="xPersonA" aria-label="Người loại trừ A">${opts("Người A…")}</select>
+        ${excl.map((x, i) => `<div class="rule"><span>${esc(x[0])} ✕ ${esc(x[1])}</span><button class="del" data-del-x="${i}">×</button></div>`).join("") || '<p class="hint">Chưa có.</p>'}
+        <div class="grid3" style="margin-top:8px">
+          <select id="xPersonA">${opts("Người A…")}</select>
           <span>không bốc trúng</span>
-          <select id="xPersonB" aria-label="Người loại trừ B">${opts("Người B…")}</select>
-          <button type="button" class="btn small" id="addExcl">Thêm</button>
+          <select id="xPersonB">${opts("Người B…")}</select>
+          <button class="btn small" id="addExcl">Thêm</button>
         </div>
 
-        <div class="row" style="justify-content:flex-end;margin-top:var(--sp-3)">
-          <button type="button" class="btn" data-close>Xong</button>
+        <div class="row" style="justify-content:flex-end;margin-top:20px">
+          <button class="btn" data-close>Xong</button>
         </div>
       </div>
     `);
@@ -1642,7 +620,7 @@ async function init(checkAdminUrl){
       const btn = $("togglePairingsBtn");
       const box = $("pairingsContainer");
       if (!btn || !box) return;
-      btn.textContent = hidePairings ? "Hiện kết quả" : "Ẩn kết quả";
+      btn.textContent = hidePairings ? "👁 Hiện kết quả" : "🙈 Ẩn kết quả";
       btn.setAttribute("aria-expanded", String(!hidePairings));
 
       if (!matchEntries.length){
@@ -1653,17 +631,17 @@ async function init(checkAdminUrl){
       }
 
       if (hidePairings){
-        box.innerHTML = `<div class="pairings-hidden">Kết quả ghép cặp đang được ẩn để tránh lộ thông tin.</div>`;
+        box.innerHTML = `<div class="pairings-hidden">🙈 Kết quả ghép cặp đang được ẩn để tránh lộ thông tin.</div>`;
       } else {
         box.innerHTML = `
           <table>
-            <thead><tr><th>Người tặng</th><th></th><th>Người nhận</th></tr></thead>
+            <thead><tr><th style="text-align:left;padding-bottom:6px">Người tặng</th><th></th><th style="text-align:left;padding-bottom:6px">Người nhận</th></tr></thead>
             <tbody>
               ${matchEntries.map(([g, r]) => `
                 <tr>
                   <td><b>${esc(g)}</b></td>
                   <td class="arrow">→</td>
-                  <td style="color:var(--crimson);font-weight:600">${esc(r)}</td>
+                  <td style="color:var(--red);font-weight:600">${esc(r)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1672,15 +650,12 @@ async function init(checkAdminUrl){
       }
     }
     renderPairings();
-
     $("togglePairingsBtn").onclick = () => {
       setHidePairings(!hidePairings);
       renderPairings();
     };
 
     $("dashDrawBtn").onclick = async () => {
-      const btn = $("dashDrawBtn");
-      setBtnBusy(btn, true, "Đang bốc thăm…");
       try {
         const res = await fetch('/api/draw', {
           method: 'POST',
@@ -1707,8 +682,7 @@ async function init(checkAdminUrl){
       copyText(txt, e.target);
     };
 
-    async function saveRules(newForced, newExcl, okMsg, triggerBtn){
-      setBtnBusy(triggerBtn, true);
+    async function saveRules(newForced, newExcl, okMsg){
       try {
         const res = await fetch('/api/admin/rules', {
           method: 'POST',
@@ -1731,21 +705,21 @@ async function init(checkAdminUrl){
       if (!g || !r || g === r) return;
       const newForced = (forced || []).filter(f => f[0] !== g && f[1] !== r);
       newForced.push([g, r]);
-      await saveRules(newForced, excl, "Đã thêm cặp bắt buộc.", $("addForced"));
+      await saveRules(newForced, excl, "Đã thêm cặp bắt buộc.");
     };
 
     $("addExcl").onclick = async () => {
       const a = $("xPersonA").value, b = $("xPersonB").value;
       if (!a || !b || a === b) return;
       const newExcl = (excl || []).concat([[a, b], [b, a]]);
-      await saveRules(forced, newExcl, "Đã thêm cặp loại trừ.", $("addExcl"));
+      await saveRules(forced, newExcl, "Đã thêm cặp loại trừ.");
     };
 
     document.querySelectorAll("[data-del-f]").forEach(b => {
       b.onclick = async () => {
         const newForced = forced.slice();
         newForced.splice(+b.dataset.delF, 1);
-        await saveRules(newForced, excl, undefined, b);
+        await saveRules(newForced, excl);
       };
     });
 
@@ -1753,33 +727,28 @@ async function init(checkAdminUrl){
       b.onclick = async () => {
         const newExcl = excl.slice();
         newExcl.splice(+b.dataset.delX, 1);
-        await saveRules(forced, newExcl, undefined, b);
+        await saveRules(forced, newExcl);
       };
     });
   }
 
   function promptOrganizerLogin(){
     openModal(`
-      <h3 id="modalTitle">Đăng nhập Ban tổ chức</h3>
+      <h3>🎩 Đăng nhập Ban tổ chức</h3>
       <p class="hint">Nhập mã xác nhận của ban tổ chức để xem và quản lý ghép cặp.</p>
-      <div class="field-group">
-        <label for="orgPassInput">Mã xác nhận</label>
-        <input id="orgPassInput" type="password" placeholder="Mã xác nhận" autocomplete="off">
-      </div>
+      <input id="orgPassInput" type="password" placeholder="Mã xác nhận" autocomplete="off">
       <div id="orgPassErr"></div>
-      <div class="row" style="margin-top:var(--sp-2);justify-content:flex-end">
-        <button type="button" class="btn crimson" id="orgSubmitBtn">Mở bảng quản trị</button>
+      <div class="row" style="margin-top:14px;justify-content:flex-end">
+        <button class="btn red" id="orgSubmitBtn">Mở bảng quản trị</button>
       </div>
     `);
 
     const go = async () => {
-      const btn = $("orgSubmitBtn");
       const val = $("orgPassInput").value.trim();
       if (!val){
         $("orgPassErr").innerHTML = `<div class="status warn">Vui lòng nhập mã xác nhận của ban tổ chức.</div>`;
         return;
       }
-      setBtnBusy(btn, true, "Đang kiểm tra…");
       try {
         const res = await fetch('/api/admin', {
           method: 'POST',
@@ -1794,25 +763,32 @@ async function init(checkAdminUrl){
         }
       } catch(e){
         $("orgPassErr").innerHTML = `<div class="status warn">Lỗi kết nối.</div>`;
-      } finally {
-        if ($("orgSubmitBtn")) setBtnBusy($("orgSubmitBtn"), false);
       }
     };
     $("orgSubmitBtn").onclick = go;
     $("orgPassInput").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    setTimeout(() => { const el = $("orgPassInput"); if (el) el.focus(); }, 60);
   }
 
-  activeAdminTrigger = promptOrganizerLogin;
-
-  if (checkAdminUrl && (window.location.search.includes('admin') || window.location.hash.includes('admin'))){
+  // 1. Check URL query parameter: ?admin or #admin
+  if (window.location.search.includes('admin') || window.location.hash.includes('admin')){
     promptOrganizerLogin();
   }
+
+  // 2. Secret keyboard shortcut: Shift + O or Ctrl + Shift + A
+  document.addEventListener("keydown", e => {
+    if ((e.shiftKey && (e.key === "O" || e.key === "o")) || (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a"))){
+      if (!/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")){
+        promptOrganizerLogin();
+      }
+    }
+  });
 
   renderAuth();
   renderChips();
 }
 
-init(true);
+init();
 })();
 </script>
 </body>
